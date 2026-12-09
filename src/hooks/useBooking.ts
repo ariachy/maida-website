@@ -10,6 +10,7 @@
  * dataLayer events emitted:
  *   booking_widget_open      { trigger: 'auto' | 'button', booking_provider }
  *   booking_widget_unavailable
+ *   booking_same_tab_fallback                   ← new tab was blocked, opened in the same tab
  *   booking_message          { message_hint }   ← only fires in 'widget' (embed) mode
  *   booking_completed_signal                    ← only fires in 'widget' (embed) mode
  *
@@ -49,8 +50,30 @@ function openTheFork(locale: string, onDone: (ok: boolean) => void) {
   const widgetUrl = cfg.widgetUrl[locale] || cfg.widgetUrl.en;
 
   // redirect mode: open TheFork in a new tab (nothing loads on maida.pt).
+  // Some browsers refuse to open a new tab from a script - pop-up blockers and the
+  // in-app browsers of Instagram / Facebook, where most ad visitors arrive. There the
+  // call returns null and, before Dec 2026, the visitor was left on the page with
+  // nothing happening. Now the booking page opens in the SAME tab instead, so the
+  // click always leads to TheFork. ('noopener' is not passed as a feature because it
+  // makes window.open return null even on success; the opener is cut by hand.)
   if (cfg.mode === 'redirect' && bookingUrl) {
-    window.open(bookingUrl, '_blank', 'noopener');
+    let opened: Window | null = null;
+    try {
+      opened = window.open(bookingUrl, '_blank');
+    } catch {
+      opened = null;
+    }
+    if (opened) {
+      try {
+        opened.opener = null;
+      } catch {
+        /* cross-origin already - nothing to cut */
+      }
+    } else {
+      trackBookingEvent('booking_same_tab_fallback');
+      // Short pause so the booking_widget_open event leaves before the page unloads.
+      window.setTimeout(() => window.location.assign(bookingUrl), 150);
+    }
     onDone(true);
     return;
   }
