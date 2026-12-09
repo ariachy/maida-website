@@ -974,7 +974,12 @@
     "foundersToday": "Hoje, encontrá-los-ão onde pertencem: à mesa convosco - garantindo que cada detalhe está certo, cada copo está cheio, e nenhum convidado sai sem uma história para contar.",
     "ctaTitle": "Encontre o seu lugar à mesa",
     "ctaHashtag": "#MeetMeAtMaída",
-    "ctaButton": "Reservar mesa"
+    "ctaButton": "Reservar mesa",
+    "sajLabel": "O nosso pão",
+    "sajTitle": "SAJ,",
+    "sajHighlight": "feito na casa",
+    "sajText1": "O saj é um pão libanês tradicional, esticado à mão e cozido em segundos numa chapa em forma de cúpula - a mesma técnica usada há séculos nas montanhas do Líbano.",
+    "sajText2": "No Maída cozemos o nosso saj todos os dias e levamo-lo à mesa com os nossos dips e mezze."
   },
   "contact": {
     "title": "Entre em Contacto",
@@ -1156,7 +1161,9 @@
     "directions": "Como chegar",
     "unavailable": "O sistema de reservas demorou a responder. Tente novamente ou ligue-nos.",
     "policyNote": "Apenas garantia com cartão - nada é cobrado; a cativação de 12 €/pessoa é libertada assim que ocupa a mesa\nCancelamento gratuito até 24 h antes · cancelamento tardio ou falta: 12 €/pessoa\nMesas mantidas durante 15 minutos · reservado o direito de admissão",
-    "policyTitle": "Condições de reserva"
+    "policyTitle": "Condições de reserva",
+    "groupsTitle": "Grupos e eventos",
+    "groupsNote": "Menus de grupo para 12 a 55 pessoas, com DJ a pedido\nEnvie-nos a data e o número de pessoas e respondemos com os menus"
   },
   "faq": {
     "heroTitle": "Perguntas Frequentes",
@@ -1166,7 +1173,7 @@
         "q": "Que tipo de comida serve a Maída?",
         "a": [
           {
-            "t": "A Maída serve sabores mediterrânicos com alma libanesa - dips, pratos de partilha, saj wraps e grelhados, a par de cocktails de assinatura e vinhos naturais, em Cais do Sodré, Lisboa."
+            "t": "A Maída serve sabores mediterrânicos com alma libanesa - dips, pratos de partilha, pão saj feito na casa e grelhados, a par de cocktails de assinatura e vinhos naturais, em Cais do Sodré, Lisboa."
           }
         ]
       },
@@ -1282,11 +1289,11 @@
         "q": "O que é o saj?",
         "a": [
           {
-            "t": "O saj é um pão tradicional levantino cozido numa chapa em forma de cúpula. Saiba mais na nossa "
+            "t": "O saj é um pão tradicional levantino cozido numa chapa em forma de cúpula. Cozemos o nosso todos os dias e servimo-lo com os nossos dips e mezze. Saiba mais na "
           },
           {
-            "t": "página O que é SAJ?",
-            "to": "/maida-saj"
+            "t": "nossa história",
+            "to": "/story#saj"
           },
           {
             "t": "."

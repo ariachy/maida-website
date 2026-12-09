@@ -133,27 +133,42 @@ let nextApp = null;
 let nextHandler = null;
 let isStartingNext = false;
 let nextFailed = false;
+let initPromise = null;
 
-async function initNext() {
-  if (isStartingNext || nextHandler) return;
+// How long a request waits for Next.js to finish starting before it gets the
+// maintenance page. The host stops the app when the site is quiet and starts it
+// again on the next visit; without this wait, that visitor (or Googlebot, or a
+// paid ad click) got a 503 "We're refreshing our table" page for a few seconds.
+const COLD_START_WAIT_MS = 25000;
+
+// Starts Next.js once. Every caller gets the same promise, so requests that arrive
+// while it is starting can wait for it instead of being answered with a 503.
+function initNext() {
+  if (nextHandler) return Promise.resolve();
+  if (initPromise) return initPromise;
   isStartingNext = true;
 
-  try {
-    console.log('Initializing Next.js...');
-    nextApp = next({ dev, hostname, port });
-    await nextApp.prepare();
-    // IMPORTANT: only set handler AFTER prepare succeeds
-    nextHandler = nextApp.getRequestHandler();
-    console.log('Next.js ready');
-    isStartingNext = false;
-    nextFailed = false;
-  } catch (err) {
-    console.error('Failed to initialize Next.js:', err);
-    nextApp = null;
-    nextHandler = null;
-    isStartingNext = false;
-    nextFailed = true;
-  }
+  initPromise = (async () => {
+    try {
+      console.log('Initializing Next.js...');
+      nextApp = next({ dev, hostname, port });
+      await nextApp.prepare();
+      // IMPORTANT: only set handler AFTER prepare succeeds
+      nextHandler = nextApp.getRequestHandler();
+      console.log('Next.js ready');
+      nextFailed = false;
+    } catch (err) {
+      console.error('Failed to initialize Next.js:', err);
+      nextApp = null;
+      nextHandler = null;
+      nextFailed = true;
+    } finally {
+      isStartingNext = false;
+      initPromise = null;
+    }
+  })();
+
+  return initPromise;
 }
 
 // Create HTTP server
@@ -177,9 +192,13 @@ const server = createServer(async (req, res) => {
       return;
     }
 
-    // Initialize Next.js if not already done
-    if (!nextHandler && !isStartingNext) {
-      await initNext();
+    // Cold start: wait for Next.js (already starting or not) instead of answering
+    // with the maintenance page straight away. Gives up after COLD_START_WAIT_MS.
+    if (!nextHandler) {
+      await Promise.race([
+        initNext(),
+        new Promise((resolve) => setTimeout(resolve, COLD_START_WAIT_MS)),
+      ]);
     }
 
     // If Next.js is ready, use it
@@ -187,7 +206,7 @@ const server = createServer(async (req, res) => {
       const parsedUrl = parse(req.url, true);
       await nextHandler(req, res, parsedUrl);
     } else {
-      // Still initializing or failed, serve maintenance
+      // Failed to start, or still not ready after the wait: serve maintenance
       serveMaintenancePage(req, res);
     }
   } catch (err) {

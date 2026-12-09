@@ -2,7 +2,7 @@
 //
 // Localized FAQ page. Server component (no interactivity needed) so the JSON-LD renders
 // server-side and no JS ships for the page. Statically generated per-locale via the
-// [lang] layout's generateStaticParams, exactly like /[lang]/maida-saj.
+// [lang] layout's generateStaticParams, exactly like /[lang]/story.
 //
 // Content lives in the locale dictionaries under the `faq` key (en.json / pt.json). There
 // is no admin editor for it, but the dictionaries are read at runtime

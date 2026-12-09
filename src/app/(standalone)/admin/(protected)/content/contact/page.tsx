@@ -445,9 +445,9 @@ export default function ContactEditorPage() {
                 <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
                   <h2 className="text-lg font-medium text-[#2C2C2C]">Reserve Page</h2>
                   <p className="text-sm text-[#6B6B6B] mt-1">
-                    Small print shown under the &quot;Book a table&quot; button on /reserve. Keep it in
-                    line with the TheFork settings (hold amount, cancellation deadline) and the widget
-                    texts.
+                    Small print shown under the &quot;Book a table&quot; button on /reserve, and the groups
+                    box below it. Keep the booking terms in line with the TheFork settings (hold amount,
+                    cancellation deadline) and the widget texts.
                   </p>
                 </div>
 
@@ -466,6 +466,22 @@ export default function ContactEditorPage() {
                   placeholder="(hidden)"
                   multiline
                   rows={4}
+                />
+                <ContentField
+                  label="Groups Box Title"
+                  description="Heading of the groups box under the booking terms (e.g. Groups and events). The box has a WhatsApp button and the phone number, and the group-dinner ads link to it (/reserve/#groups)."
+                  value={getValue(['reserve', 'groupsTitle'])}
+                  onChange={(val) => updateField(['reserve', 'groupsTitle'], val)}
+                  placeholder="Groups"
+                />
+                <ContentField
+                  label="Groups Box Text"
+                  description="One line per point. Leave the title AND this field EMPTY to show only the phone box."
+                  value={getValue(['reserve', 'groupsNote'])}
+                  onChange={(val) => updateField(['reserve', 'groupsNote'], val)}
+                  placeholder="(phone box only)"
+                  multiline
+                  rows={3}
                 />
               </>
             )}

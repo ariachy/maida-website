@@ -4,8 +4,8 @@
  * ReserveClient - the /[lang]/reserve landing page body.
  *
  * Purpose-built for Google Ads / Meta Ads traffic. Layout (top to bottom):
- * title → hours (with DJ pill) → Reserve now button → groups phone box →
- * directions. No emblem; the navbar carries the wordmark.
+ * title → hours (with DJ pill) → Reserve now button → booking terms → groups box
+ * (WhatsApp button + phone, anchor #groups) → directions. No emblem; the navbar carries the wordmark.
  *
  * Booking opens on the visitor's click (no auto-open). In the default
  * 'redirect' mode the click opens TheFork in a new tab; nothing from
@@ -25,6 +25,7 @@ import {
   trackBookingEvent,
 } from '@/hooks/useBooking';
 import { BOOKING_PROVIDER, BOOKING_CONFIG, RESTAURANT_INFO } from '@/lib/booking';
+import { track } from '@/lib/analytics';
 
 interface ReserveClientProps {
   translations: any;
@@ -97,6 +98,36 @@ export default function ReserveClient({
     phoneBoxLabel: isPt
       ? 'Grupos de 8+, eventos privados ou outros pedidos'
       : 'Groups of 8+, private events or other requests',
+    // Groups box (anchor #groups, used by the group-dinner ads). Title + lines are edited
+    // in the admin under Content → Contact → Reserve Page; one line of the field = one
+    // line on the page. Keys missing from the dictionary = the defaults below (so the box
+    // works before the locale files on the server carry the keys). Both fields saved
+    // EMPTY = the WhatsApp part is hidden and only the phone box prints, as before.
+    groupsTitle:
+      typeof translations?.reserve?.groupsTitle === 'string'
+        ? translations.reserve.groupsTitle.trim()
+        : isPt
+          ? 'Grupos e eventos'
+          : 'Groups and events',
+    groupsLines: (typeof translations?.reserve?.groupsNote === 'string'
+      ? (translations.reserve.groupsNote.split('\n') as string[])
+      : isPt
+        ? [
+            'Menus de grupo para 12 a 55 pessoas, com DJ a pedido',
+            'Envie-nos a data e o número de pessoas e respondemos com os menus',
+          ]
+        : [
+            'Set menus for groups of 12 to 55, with a DJ on request',
+            "Send us the date and number of guests and we'll reply with the menus",
+          ]
+    )
+      .map((l) => l.trim())
+      .filter(Boolean) as string[],
+    groupsCta: isPt ? 'Falar connosco no WhatsApp' : 'Message us on WhatsApp',
+    groupsWhatsappText: isPt
+      ? 'Olá Maída! Gostaria de reservar um jantar de grupo. Data: … Número de pessoas: …'
+      : 'Hi Maída! I would like to book a group dinner. Date: … Number of guests: …',
+    groupsCall: isPt ? 'ou ligue' : 'or call',
     directions: isPt ? 'Como chegar' : 'Directions',
     unavailable: isPt
       ? 'O sistema de reservas demorou a responder. Tente novamente ou ligue-nos.'
@@ -111,6 +142,14 @@ export default function ReserveClient({
 
   const onPhoneClick = () => trackBookingEvent('phone_click');
   const onDirectionsClick = () => trackBookingEvent('directions_click');
+  // Same event name + params as the footer WhatsApp link, so GTM needs no change.
+  const onGroupsWhatsappClick = () =>
+    track('whatsapp_click', { cta_location: 'reserve_groups', locale });
+
+  const showGroups = !!t.groupsTitle || t.groupsLines.length > 0;
+  const groupsWhatsappHref = `https://wa.me/${RESTAURANT_INFO.phoneHref.replace(/\D/g, '')}?text=${encodeURIComponent(
+    t.groupsWhatsappText
+  )}`;
 
   return (
     <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-32 md:pt-40 pb-20">
@@ -198,25 +237,58 @@ export default function ReserveClient({
           </motion.div>
         )}
 
-        {/* 6 - Groups / same-day phone box (tappable) */}
+        {/* 6 - Groups: WhatsApp button + phone (anchor #groups for the group-dinner ads).
+            Without admin text it falls back to the plain tappable phone box. */}
         <motion.div
+          id="groups"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.45 }}
-          className="mb-8"
+          className="mb-8 scroll-mt-28"
         >
-          <a
-            href={RESTAURANT_INFO.phoneHref}
-            onClick={onPhoneClick}
-            className="block w-full bg-sand/40 hover:bg-sand/60 transition-colors rounded-lg px-4 py-3"
-          >
-            <span className="block text-[11px] text-stone leading-relaxed">
-              {t.phoneBoxLabel}
-            </span>
-            <span className="block text-sm text-charcoal mt-1">
-              {RESTAURANT_INFO.phone}
-            </span>
-          </a>
+          {showGroups ? (
+            <div className="w-full bg-sand/40 rounded-lg px-4 py-4">
+              {t.groupsTitle && (
+                <h2 className="text-[11px] tracking-[0.15em] uppercase text-charcoal mb-1.5">
+                  {t.groupsTitle}
+                </h2>
+              )}
+              {t.groupsLines.map((line: string, i: number) => (
+                <p key={i} className="text-xs leading-relaxed text-stone">
+                  {line}
+                </p>
+              ))}
+              <a
+                href={groupsWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onGroupsWhatsappClick}
+                className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-charcoal px-6 py-2.5 text-sm text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+              >
+                {t.groupsCta}
+              </a>
+              <a
+                href={RESTAURANT_INFO.phoneHref}
+                onClick={onPhoneClick}
+                className="mt-2.5 inline-block py-1 text-xs text-stone hover:text-terracotta transition-colors"
+              >
+                {t.groupsCall} {RESTAURANT_INFO.phone}
+              </a>
+            </div>
+          ) : (
+            <a
+              href={RESTAURANT_INFO.phoneHref}
+              onClick={onPhoneClick}
+              className="block w-full bg-sand/40 hover:bg-sand/60 transition-colors rounded-lg px-4 py-3"
+            >
+              <span className="block text-[11px] text-stone leading-relaxed">
+                {t.phoneBoxLabel}
+              </span>
+              <span className="block text-sm text-charcoal mt-1">
+                {RESTAURANT_INFO.phone}
+              </span>
+            </a>
+          )}
         </motion.div>
 
         {/* 7 - Directions, last */}

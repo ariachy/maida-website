@@ -886,7 +886,12 @@
     "foundersToday": "Today, you'll find them where they belong: at the table with you - making sure every detail is right, every glass is full, and no guest ever leaves without a story to tell.",
     "ctaTitle": "Find your place at the table",
     "ctaHashtag": "#MeetMeAtMaída",
-    "ctaButton": "Book a table"
+    "ctaButton": "Book a table",
+    "sajLabel": "Our bread",
+    "sajTitle": "SAJ,",
+    "sajHighlight": "baked in-house",
+    "sajText1": "Saj is a traditional Lebanese flatbread, stretched thin by hand and baked in seconds on a domed griddle - the same technique used for centuries in the mountains of Lebanon.",
+    "sajText2": "At Maída we bake our saj fresh every day and bring it to the table with our dips and mezze."
   },
   "contact": {
     "title": "Get in Touch",
@@ -1068,7 +1073,9 @@
     "directions": "Directions",
     "unavailable": "The booking system is taking a moment. Try again, or give us a call.",
     "policyNote": "Card guarantee only - nothing is charged; a €12/person hold is released once you're seated\nFree cancellation up to 24 h before · later cancellation or no-show: €12/person\nTables held for 15 minutes · right of admission reserved",
-    "policyTitle": "Booking terms"
+    "policyTitle": "Booking terms",
+    "groupsTitle": "Groups and events",
+    "groupsNote": "Set menus for groups of 12 to 55, with a DJ on request\nSend us the date and number of guests and we'll reply with the menus"
   },
   "faq": {
     "heroTitle": "Frequently Asked Questions",
@@ -1078,7 +1085,7 @@
         "q": "What kind of food does Maída serve?",
         "a": [
           {
-            "t": "Maída serves Mediterranean flavours with Lebanese soul - dips, shared plates, saj wraps, and grilled dishes, alongside signature cocktails and natural wines, in Cais do Sodré, Lisbon."
+            "t": "Maída serves Mediterranean flavours with Lebanese soul - dips, shared plates, saj bread baked in-house, and grilled dishes, alongside signature cocktails and natural wines, in Cais do Sodré, Lisbon."
           }
         ]
       },
@@ -1194,11 +1201,11 @@
         "q": "What is saj?",
         "a": [
           {
-            "t": "Saj is a traditional Levantine flatbread baked on a domed griddle. You can read more on our "
+            "t": "Saj is a traditional Levantine flatbread baked on a domed griddle. We bake ours in-house every day and serve it with our dips and mezze. You can read more in "
           },
           {
-            "t": "What is SAJ? page",
-            "to": "/maida-saj"
+            "t": "our story",
+            "to": "/story#saj"
           },
           {
             "t": "."
