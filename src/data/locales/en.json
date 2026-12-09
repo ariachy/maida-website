@@ -1068,7 +1068,9 @@
     "directions": "Directions",
     "unavailable": "The booking system is taking a moment. Try again, or give us a call.",
     "policyNote": "Card guarantee only - nothing is charged; a €12/person hold is released once you're seated\nFree cancellation up to 24 h before · later cancellation or no-show: €12/person\nTables held for 15 minutes · right of admission reserved",
-    "policyTitle": "Booking terms"
+    "policyTitle": "Booking terms",
+    "groupsTitle": "Groups and Christmas dinners",
+    "groupsNote": "Set menus for groups of 12 to 55, with a DJ on request\nSend us the date and number of guests and we'll reply with the menus"
   },
   "faq": {
     "heroTitle": "Frequently Asked Questions",
