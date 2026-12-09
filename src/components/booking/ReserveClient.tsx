@@ -107,8 +107,8 @@ export default function ReserveClient({
       typeof translations?.reserve?.groupsTitle === 'string'
         ? translations.reserve.groupsTitle.trim()
         : isPt
-          ? 'Grupos e jantares de Natal'
-          : 'Groups and Christmas dinners',
+          ? 'Grupos e eventos'
+          : 'Groups and events',
     groupsLines: (typeof translations?.reserve?.groupsNote === 'string'
       ? (translations.reserve.groupsNote.split('\n') as string[])
       : isPt

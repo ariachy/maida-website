@@ -469,14 +469,14 @@ export default function ContactEditorPage() {
                 />
                 <ContentField
                   label="Groups Box Title"
-                  description="Heading of the groups box under the booking terms (e.g. Groups and Christmas dinners). The box has a WhatsApp button and the phone number, and the group-dinner ads link to it (/reserve/#groups)."
+                  description="Heading of the groups box under the booking terms (e.g. Groups and events). The box has a WhatsApp button and the phone number, and the group-dinner ads link to it (/reserve/#groups)."
                   value={getValue(['reserve', 'groupsTitle'])}
                   onChange={(val) => updateField(['reserve', 'groupsTitle'], val)}
                   placeholder="Groups"
                 />
                 <ContentField
                   label="Groups Box Text"
-                  description="One line per point. Change it when the season changes (Christmas, summer...). Leave the title AND this field EMPTY to show only the phone box."
+                  description="One line per point. Leave the title AND this field EMPTY to show only the phone box."
                   value={getValue(['reserve', 'groupsNote'])}
                   onChange={(val) => updateField(['reserve', 'groupsNote'], val)}
                   placeholder="(phone box only)"
