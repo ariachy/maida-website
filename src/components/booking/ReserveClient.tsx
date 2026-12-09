@@ -128,6 +128,13 @@ export default function ReserveClient({
       ? 'Olá Maída! Gostaria de reservar um jantar de grupo. Data: … Número de pessoas: …'
       : 'Hi Maída! I would like to book a group dinner. Date: … Number of guests: …',
     groupsCall: isPt ? 'ou ligue' : 'or call',
+    // Second path right under the Book button, for anyone the online booking does not
+    // work for (card step, no slot at the time wanted, a browser that blocks the page).
+    helpLead: isPt ? 'Não consegue reservar online?' : "Can't book online?",
+    helpCta: isPt ? 'Reserve por WhatsApp' : 'Book by WhatsApp',
+    helpWhatsappText: isPt
+      ? 'Olá Maída! Gostaria de reservar uma mesa. Data: … Hora: … Número de pessoas: …'
+      : 'Hi Maída! I would like to book a table. Date: … Time: … Number of guests: …',
     directions: isPt ? 'Como chegar' : 'Directions',
     unavailable: isPt
       ? 'O sistema de reservas demorou a responder. Tente novamente ou ligue-nos.'
@@ -145,6 +152,12 @@ export default function ReserveClient({
   // Same event name + params as the footer WhatsApp link, so GTM needs no change.
   const onGroupsWhatsappClick = () =>
     track('whatsapp_click', { cta_location: 'reserve_groups', locale });
+
+  const onHelpWhatsappClick = () =>
+    track('whatsapp_click', { cta_location: 'reserve_help', locale });
+  const helpWhatsappHref = `https://wa.me/${RESTAURANT_INFO.phoneHref.replace(/\D/g, '')}?text=${encodeURIComponent(
+    t.helpWhatsappText
+  )}`;
 
   const showGroups = !!t.groupsTitle || t.groupsLines.length > 0;
   const groupsWhatsappHref = `https://wa.me/${RESTAURANT_INFO.phoneHref.replace(/\D/g, '')}?text=${encodeURIComponent(
@@ -215,6 +228,18 @@ export default function ReserveClient({
             {unavailable && (
               <p className="mt-4 text-sm text-terracotta">{t.unavailable}</p>
             )}
+            <p className="mt-3 text-xs text-stone">
+              {t.helpLead}{' '}
+              <a
+                href={helpWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onHelpWhatsappClick}
+                className="inline-block py-1 text-terracotta underline underline-offset-4 hover:text-charcoal transition-colors"
+              >
+                {t.helpCta}
+              </a>
+            </p>
           </motion.div>
         )}
 
