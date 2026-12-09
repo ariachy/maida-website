@@ -24,14 +24,14 @@ const IMAGE_USAGE_MAP: Record<string, string[]> = {
   '/images/hero/maida-table.webp': ['Homepage Hero'],
   '/images/hero/facade-night.webp': ['Homepage Hero (alt)'],
   '/images/hero/maida-bar.webp': ['Contact Page Hero'],
-  '/images/hero/maida-saj-setup.webp': ['SAJ Page Hero'],
+  '/images/hero/maida-saj-setup.webp': ['Story Page Hero'],
   '/images/hero/maida-sign.webp': ['Story Page'],
 
   // Food images
   '/images/food/halloumi.webp': ['Menu - To Start', 'Homepage Menu Highlights'],
   '/images/food/hummus.webp': ['Menu - To Start'],
   '/images/food/muhamara.webp': ['Menu - To Start'],
-  '/images/food/tabbouleh.webp': ['Menu - To Start', 'Blog'],
+  '/images/food/tabbouleh.webp': ['Menu - To Start'],
   '/images/food/shawarma.webp': ['Menu - Mains'],
   '/images/food/chicken-breast.webp': ['Menu - Mains'],
   '/images/food/kebab.webp': ['Menu - Mains'],
@@ -40,8 +40,8 @@ const IMAGE_USAGE_MAP: Record<string, string[]> = {
   '/images/food/gratin.webp': ['Menu - Mains'],
 
   // Drinks images
-  '/images/drinks/zhourat-tea.webp': ['Menu - Hot Drinks', 'Coffee & Tea Page'],
-  '/images/drinks/coffee-cortado.webp': ['Coffee & Tea Page'],
+  '/images/drinks/zhourat-tea.webp': ['Menu - Hot Drinks'],
+  '/images/drinks/coffee-cortado.webp': ['Homepage Menu Highlights'],
   '/images/drinks/manhattan.webp': ['Menu - Cocktails'],
   '/images/drinks/bartender.webp': ['Maída Sessions Page'],
 

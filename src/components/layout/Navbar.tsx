@@ -101,9 +101,7 @@ export default function Navbar({ translations, locale }: NavbarProps) {
   // Discover dropdown links with translations
   // The `divider: true` flag adds visual separation above the link in the dropdown.
   const discoverLinks = [
-    { href: `/${locale}/maida-saj`, label: tf('whatIsSaj', 'What is SAJ?'), segment: 'maida-saj', divider: false },
-    { href: `/${locale}/coffee-tea`, label: tf('coffeeTea', 'Coffee & Tea'), segment: 'coffee-tea', divider: false },
-    { href: `/${locale}/blog`, label: t('blog', 'Blog'), segment: 'blog', divider: false },
+    { href: `/${locale}/faq`, label: tf('faq', 'FAQ'), segment: 'faq', divider: false },
     { href: `/${locale}/join-us`, label: tf('joinUs', 'Join Us'), segment: 'join-us', divider: true },
   ];
   

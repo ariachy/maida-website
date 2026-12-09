@@ -393,6 +393,56 @@ export default function StoryEditorPage() {
               />
 
               <div className="mt-6 mb-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 className="text-sm font-medium text-[#2C2C2C] mb-3">SAJ Section</h3>
+                <p className="text-sm text-[#6B6B6B] -mt-2">
+                  The bread section on the Story page (maida.pt/story/#saj). It replaced the old
+                  &quot;What is SAJ?&quot; page. Leave a field empty to use the built-in text.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <ContentField
+                  label="Small Label"
+                  description="Above the title"
+                  value={getValue(['about', 'sajLabel'])}
+                  onChange={createOnChange(['about', 'sajLabel'])}
+                  placeholder="Our bread"
+                />
+                <ContentField
+                  label="Title (regular part)"
+                  description="First part"
+                  value={getValue(['about', 'sajTitle'])}
+                  onChange={createOnChange(['about', 'sajTitle'])}
+                  placeholder="SAJ,"
+                />
+                <ContentField
+                  label="Title (highlighted part)"
+                  description="Italic, in red"
+                  value={getValue(['about', 'sajHighlight'])}
+                  onChange={createOnChange(['about', 'sajHighlight'])}
+                  placeholder="baked in-house"
+                />
+              </div>
+
+              <ContentField
+                label="SAJ Text - Paragraph 1"
+                description="What saj is"
+                value={getValue(['about', 'sajText1'])}
+                onChange={createOnChange(['about', 'sajText1'])}
+                multiline
+                placeholder="Saj is a traditional Lebanese flatbread..."
+              />
+
+              <ContentField
+                label="SAJ Text - Paragraph 2"
+                description="How it is served at Maída"
+                value={getValue(['about', 'sajText2'])}
+                onChange={createOnChange(['about', 'sajText2'])}
+                multiline
+                placeholder="At Maída we bake our saj fresh every day..."
+              />
+
+              <div className="mt-6 mb-4 pt-4 border-t border-[#E5E5E5]">
                 <h3 className="text-sm font-medium text-[#2C2C2C] mb-3">Founders Section</h3>
               </div>
 

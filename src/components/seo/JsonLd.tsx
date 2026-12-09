@@ -181,7 +181,7 @@ export function RestaurantJsonLd({
  * dictionary at render time. Render on the menu route only.
  *
  *  - `offers` is emitted only for items that carry a `price` in menu.json (added Oct 2026);
- *    items without a price (wines, SAJ wraps for now) get no offer rather than an invented one.
+ *    items without a price (some wines) get no offer rather than an invented one.
  *  - `suitableForDiet` is intentionally ABSENT pending the dietary-tag pass. The tag
  *    vocabulary exists (menu.tags) but no item is tagged yet.
  *  - Field resolution mirrors MenuClient exactly: item[locale] -> dictionary -> item.en.
@@ -383,10 +383,7 @@ export function FAQPageJsonLd({
 /**
  * Website structured data.
  *
- * SearchAction KEPT — /[lang]/search exists (src/app/[lang]/search/page.tsx), takes ?q=,
- * renders results server-side from blog.json, and works without JS. The target is now
- * locale-aware rather than always /en/.
- * trailingSlash:true → the path segment keeps its slash before "?".
+ * No SearchAction: the site search only covered the blog and went with it (Dec 2026).
  */
 export function WebsiteJsonLd({ locale }: LocaleProps) {
   const websiteData = {
@@ -402,14 +399,6 @@ export function WebsiteJsonLd({ locale }: LocaleProps) {
     },
     // Driven by the live locale set (i18n.ts), so it stays in sync as languages launch.
     inLanguage: locales.map(bcp47),
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${url(locale, '/search')}?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   return (

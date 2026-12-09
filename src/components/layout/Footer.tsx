@@ -142,30 +142,6 @@ export default function Footer({ translations, locale }: FooterProps) {
             <ul className="space-y-1.5">
               <li>
                 <Link
-                  href={`/${locale}/maida-saj`}
-                  className="text-warm-white/70 text-sm hover:text-warm-white transition-colors"
-                >
-                  {getLabel(footer, 'whatIsSaj', 'What is SAJ?')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/coffee-tea`}
-                  className="text-warm-white/70 text-sm hover:text-warm-white transition-colors"
-                >
-                  {getLabel(footer, 'coffeeTea', 'Coffee & Tea')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/blog`}
-                  className="text-warm-white/70 text-sm hover:text-warm-white transition-colors"
-                >
-                  {getLabel(nav, 'blog', 'Blog')}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href={`/${locale}/faq`}
                   className="text-warm-white/70 text-sm hover:text-warm-white transition-colors"
                 >

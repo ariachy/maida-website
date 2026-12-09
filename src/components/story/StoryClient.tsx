@@ -17,6 +17,29 @@ export default function StoryClient({ translations, locale }: StoryClientProps) 
   const cta = translations?.cta || {};
   const nav = translations?.nav || {};
 
+  // SAJ section (anchor #saj). It replaced the old "What is SAJ?" page in Dec 2026 and
+  // is about the bread only - the SAJ wraps are no longer served. Text is edited in the
+  // admin under Content → Story → Our Journey. Keys missing from the dictionary = the
+  // defaults below, so the section works before the locale files on the server carry them.
+  const isPt = locale === 'pt';
+  const sajText = (key: string, en: string, pt: string): string =>
+    typeof about?.[key] === 'string' && about[key].trim() ? about[key].trim() : isPt ? pt : en;
+  const saj = {
+    label: sajText('sajLabel', 'Our bread', 'O nosso pão'),
+    title: sajText('sajTitle', 'SAJ,', 'SAJ,'),
+    highlight: sajText('sajHighlight', 'baked in-house', 'feito na casa'),
+    text1: sajText(
+      'sajText1',
+      'Saj is a traditional Lebanese flatbread, stretched thin by hand and baked in seconds on a domed griddle - the same technique used for centuries in the mountains of Lebanon.',
+      'O saj é um pão libanês tradicional, esticado à mão e cozido em segundos numa chapa em forma de cúpula - a mesma técnica usada há séculos nas montanhas do Líbano.'
+    ),
+    text2: sajText(
+      'sajText2',
+      'At Maída we bake our saj fresh every day and bring it to the table with our dips and mezze.',
+      'No Maída cozemos o nosso saj todos os dias e levamo-lo à mesa com os nossos dips e mezze.'
+    ),
+  };
+
   const { openWidget } = useBooking(locale);
   const handleReserveClick = () => openWidget('button', 'story');
 
@@ -253,6 +276,60 @@ export default function StoryClient({ translations, locale }: StoryClientProps) 
                     className="object-cover"
                   />
                 </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          SAJ - the bread, baked in-house (anchor #saj; the old /maida-saj page redirects here)
+          ============================================ */}
+      <section id="saj" className="py-16 md:py-24 px-6 bg-warm-white scroll-mt-24">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            {/* Image - Left */}
+            <motion.div
+              className="relative aspect-[4/5] max-w-sm w-full mx-auto overflow-hidden"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+            >
+              <Image
+                src="/images/saj/dough-ball.webp"
+                alt={isPt ? 'Massa de pão saj feita à mão' : 'Saj bread dough, shaped by hand'}
+                fill
+                sizes="(min-width: 768px) 384px, 100vw"
+                className="object-cover"
+              />
+            </motion.div>
+
+            {/* Text - Right */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-100px' }}
+              variants={staggerContainer}
+            >
+              <motion.p
+                className="text-xs tracking-[0.3em] uppercase text-terracotta mb-4"
+                variants={fadeInUp}
+              >
+                {saj.label}
+              </motion.p>
+              <motion.h2
+                className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal leading-[1.1] mb-6"
+                variants={fadeInUp}
+              >
+                {saj.title} <span className="italic text-terracotta">{saj.highlight}</span>
+              </motion.h2>
+              <motion.div
+                className="space-y-5 text-stone text-base leading-relaxed"
+                variants={fadeInUp}
+              >
+                <p>{saj.text1}</p>
+                <p className="font-medium text-charcoal">{saj.text2}</p>
               </motion.div>
             </motion.div>
           </div>

@@ -58,6 +58,9 @@ interface BlogPost {
 }
 
 // Default settings
+// The public blog pages were removed in Dec 2026 (see next.config.js redirects).
+const BLOG_ENABLED = false;
+
 const DEFAULT_SETTINGS: Settings = {
   background_color: '#F5F0E8',
   background_gradient_from: '#F5F0E8',
@@ -309,7 +312,9 @@ export default function MeetMeAtMaidaPage() {
         );
 
       case 'blog':
-        if (!latestBlogPost) return null;
+        // The blog was removed from the site (Dec 2026): a "Blog Post (Auto)" item
+        // has nothing to link to, so it prints nothing.
+        if (!latestBlogPost || !BLOG_ENABLED) return null;
         return (
           <a
             key={item.id}

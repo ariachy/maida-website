@@ -37,14 +37,8 @@ export function revalidateContent(
     for (const l of locales) add(`/${l}/menu`);
   }
 
-  if (type === 'blog') {
-    for (const l of locales) {
-      add(`/${l}/blog`);
-      add(`/${l}`); // homepage surfaces the latest post
-    }
-    revalidatePath('/[lang]/blog/[slug]', 'page');
-    revalidatePath('/[lang]', 'page');
-  }
+  // type 'blog': the blog pages were removed (Dec 2026). blog.json is still read by the
+  // meetmeatmaida admin, so the type is accepted, but there is no public page to refresh.
 
   paths.forEach((p) => revalidatePath(p));
   revalidatePath('/sitemap.xml');
