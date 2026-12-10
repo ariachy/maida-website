@@ -42,7 +42,7 @@
     "title1": "UM SABOR",
     "title2": "DE MAÍDA",
     "fromKitchen": "Da nossa cozinha",
-    "fromBar": "Do nosso bar",
+    "fromBar": "Cocktails, café e chá",
     "fullMenu": "Menu Completo",
     "imageComingSoon": "Imagem em breve",
     "featuredFood": [
@@ -73,10 +73,16 @@
     ],
     "featuredDrinks": [
       {
-        "id": "manhattan",
-        "name": "Manhattan",
-        "description": "Whiskey, vermute doce, bitters.",
+        "id": "classics",
+        "name": "Cocktails clássicos",
+        "description": "Negroni, Espresso Martini, Margarita e mais.",
         "image": "/images/drinks/manhattan.webp"
+      },
+      {
+        "id": "signatures",
+        "name": "Assinaturas Maída",
+        "description": "Warda, Soraya, Fattoush on the Rocks e mais.",
+        "image": "/images/drinks/cocktail-making-sm.webp"
       },
       {
         "id": "zhourat-tea",

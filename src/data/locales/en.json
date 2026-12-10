@@ -42,7 +42,7 @@
     "title1": "A TASTE",
     "title2": "OF MAÍDA",
     "fromKitchen": "From our kitchen",
-    "fromBar": "From our bar",
+    "fromBar": "Cocktails, coffee & tea",
     "fullMenu": "Full Menu",
     "imageComingSoon": "Image coming soon",
     "featuredFood": [
@@ -73,10 +73,16 @@
     ],
     "featuredDrinks": [
       {
-        "id": "manhattan",
-        "name": "Manhattan",
-        "description": "Whiskey, sweet vermouth, bitters.",
+        "id": "classics",
+        "name": "Classic cocktails",
+        "description": "Negroni, Espresso Martini, Margarita and more.",
         "image": "/images/drinks/manhattan.webp"
+      },
+      {
+        "id": "signatures",
+        "name": "Maída signatures",
+        "description": "Warda, Soraya, Fattoush on the Rocks and more.",
+        "image": "/images/drinks/cocktail-making-sm.webp"
       },
       {
         "id": "zhourat-tea",
