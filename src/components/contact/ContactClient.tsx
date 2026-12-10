@@ -166,10 +166,10 @@ export default function ContactClient({ translations, locale }: ContactClientPro
                 <div className="space-y-3 text-charcoal/70 text-sm">
                   <div>
                     <p className="text-charcoal font-medium">
-                      {hours?.midweek || 'Wed - Mon: 18:00 - 23:30'}
+                      {hours?.midweek || 'Wed - Sun: 18:00 - 23:30'}
                     </p>
                     <p className="text-xs text-stone">
-                      {hours?.midweekKitchen || 'Kitchen closes 23:00'}
+                      {hours?.midweekKitchen || 'Kitchen closes 22:30'}
                     </p>
                   </div>
                   {/* Thursday late night is optional: rendered only while the admin field has text */}
@@ -184,12 +184,12 @@ export default function ContactClient({ translations, locale }: ContactClientPro
                       {hours?.weekend || 'Fri - Sat: 18:00 till late (02:00)'}
                     </p>
                     <p className="text-xs text-stone">
-                      {hours?.weekendKitchen || 'Kitchen closes 23:30'}
+                      {hours?.weekendKitchen || 'Kitchen closes 23:00'}
                     </p>
                   </div>
                   <div>
                     <p className="text-charcoal font-medium">
-                      {hours?.closed || 'Tuesday: Closed'}
+                      {hours?.closed || 'Monday & Tuesday: Closed'}
                     </p>
                   </div>
                 </div>

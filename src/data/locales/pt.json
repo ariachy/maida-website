@@ -96,10 +96,10 @@
     "headline1": "ENCONTRE",
     "headline2": "-NOS",
     "hours": {
-      "monWedThuSun": "Qua - Seg: 18:00 - 23:30",
+      "monWedThuSun": "Qua - Dom: 18:00 - 23:30",
       "friday": "Sex - Sáb: 18:00 até tarde (02:00)",
       "saturday": "Sex & Sáb até tarde (02:00)",
-      "closed": "Terça: Fechado",
+      "closed": "Segunda e terça: Fechado",
       "kitchenCloses": "Cozinha fecha"
     },
     "address": {
@@ -921,7 +921,7 @@
     },
     "hours": {
       "label": "Horário",
-      "value": "Qua - Seg: 18:00 - 23:30 · Sex & Sáb até tarde (02:00)"
+      "value": "Qua - Dom: 18:00 - 23:30 · Sex & Sáb até tarde (02:00)"
     },
     "contact": {
       "label": "Contacto",
@@ -939,8 +939,8 @@
     "navigate": "Navegação",
     "discover": "Descobrir",
     "hours": "Horário",
-    "hoursValue": "Qua - Seg: 18:00 - 23:30 · Sex & Sáb até tarde (02:00)",
-    "closed": "Terça: Fechado",
+    "hoursValue": "Qua - Dom: 18:00 - 23:30 · Sex & Sáb até tarde (02:00)",
+    "closed": "Segunda e terça: Fechado",
     "contact": "Contacto",
     "reservations": "Reservas",
     "giftCards": "Cartões Oferta",
@@ -1014,12 +1014,12 @@
     "hours": {
       "title": "Horário de Funcionamento",
       "closedText": "Fechado",
-      "closed": "Terça: Fechado",
-      "midweek": "Qua - Seg: 18:00 - 23:30",
-      "midweekKitchen": "Cozinha fecha às 23:00",
+      "closed": "Segunda e terça: Fechado",
+      "midweek": "Qua - Dom: 18:00 - 23:30",
+      "midweekKitchen": "Cozinha fecha às 22:30",
       "thursday": "",
       "weekend": "Sex - Sáb: 18:00 até tarde (02:00)",
-      "weekendKitchen": "Cozinha fecha às 23:30"
+      "weekendKitchen": "Cozinha fecha às 23:00"
     },
     "location": {
       "title": "Localização",
@@ -1153,7 +1153,7 @@
     "title": "Reservar",
     "cta": "Reservar agora",
     "loading": "A abrir…",
-    "hoursOpen": "Aberto todos os dias exceto terça",
+    "hoursOpen": "Aberto de quarta a domingo",
     "hoursTime": "18:00 - 23:30",
     "hoursWeekend": "Sex & Sáb até tarde (02:00)",
     "djPill": "Maída Sessions",

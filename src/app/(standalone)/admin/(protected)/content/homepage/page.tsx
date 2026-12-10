@@ -513,7 +513,7 @@ export default function HomepageEditorPage() {
                   description="Days the restaurant is closed"
                   value={getValue(['homeVisit', 'hours', 'closed'])}
                   onChange={(val) => updateField(['homeVisit', 'hours', 'closed'], val)}
-                  placeholder="Tuesday: Closed"
+                  placeholder="Monday & Tuesday: Closed"
                 />
 
                 <div className="mt-6 mb-4">

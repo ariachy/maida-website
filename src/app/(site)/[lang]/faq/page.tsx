@@ -25,8 +25,8 @@ import { FAQPageJsonLd } from '@/components/seo/JsonLd';
 // All segments render inline AND contribute to the plain-text schema answer.
 type Segment = { t: string; to?: string; href?: string; hours?: boolean };
 
-// "Wed - Mon: 18:00 - 23:30, kitchen closes 23:00. [Thu…]. Fri - Sat: …, kitchen closes
-// 23:30. Tuesday: Closed." - built from the same admin fields as every other hours line.
+// "Wed - Sun: 18:00 - 23:30, kitchen closes 22:30. [Thu…]. Fri - Sat: …, kitchen closes
+// 23:00. Monday & Tuesday: Closed." - built from the same admin fields as every other hours line.
 // The kitchen note is lower-cased at its first letter so it reads as a clause.
 function composeHoursAnswer(hours: Record<string, any>): string {
   const str = (k: string) => (typeof hours?.[k] === 'string' ? hours[k].trim() : '');

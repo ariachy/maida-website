@@ -14,27 +14,27 @@
 // file is safe to import from both the client admin page and the server API routes.
 
 export interface MeetHoursParts {
-  midweekDays: string;    // e.g. "Wed - Mon"
+  midweekDays: string;    // e.g. "Wed - Sun"
   midweekHours: string;   // e.g. "18:00 - 23:30"
-  midweekKitchen: string; // e.g. "23:00"
+  midweekKitchen: string; // e.g. "22:30"
   thursdayDays: string;   // e.g. "Thu"
   thursdayHours: string;  // e.g. "till late ~01:30" (#MeetMeAtMaída night)
   weekendDays: string;    // e.g. "Fri - Sat"
   weekendHours: string;   // e.g. "till late ~02:00"
-  weekendKitchen: string; // e.g. "23:30"
-  closedDay: string;      // e.g. "Tue"
+  weekendKitchen: string; // e.g. "23:00"
+  closedDay: string;      // e.g. "Mon - Tue"
 }
 
 export const CANONICAL_MEET_HOURS_PARTS: MeetHoursParts = {
-  midweekDays: 'Wed - Mon',
+  midweekDays: 'Wed - Sun',
   midweekHours: '18:00 - 23:30',
-  midweekKitchen: '23:00',
+  midweekKitchen: '22:30',
   thursdayDays: 'Thu',
   thursdayHours: 'till late ~01:30',
   weekendDays: 'Fri - Sat',
   weekendHours: 'till late ~02:00',
-  weekendKitchen: '23:30',
-  closedDay: 'Tue',
+  weekendKitchen: '23:00',
+  closedDay: 'Mon - Tue',
 };
 
 // Compose the single footer_hours string from structured parts. The admin editor saves

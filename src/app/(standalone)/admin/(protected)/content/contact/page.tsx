@@ -522,21 +522,21 @@ export default function ContactEditorPage() {
                   description="Printed as its own line (Reserve page prints it as 'Tuesday · Closed')"
                   value={getValue(['contact', 'hours', 'closed'])}
                   onChange={(val) => updateField(['contact', 'hours', 'closed'], val)}
-                  placeholder="Tuesday: Closed"
+                  placeholder="Monday & Tuesday: Closed"
                 />
                 <ContentField
                   label="Midweek Hours"
-                  description="Wed - Mon line. Keep the 'Days: hours' shape - the Reserve page prints the colon as ' · '"
+                  description="Wed - Sun line. Keep the 'Days: hours' shape - the Reserve page prints the colon as ' · '"
                   value={getValue(['contact', 'hours', 'midweek'])}
                   onChange={(val) => updateField(['contact', 'hours', 'midweek'], val)}
-                  placeholder="Wed - Mon: 18:00 - 23:30"
+                  placeholder="Wed - Sun: 18:00 - 23:30"
                 />
                 <ContentField
                   label="Midweek Kitchen Note"
                   description="Kitchen closing for midweek"
                   value={getValue(['contact', 'hours', 'midweekKitchen'])}
                   onChange={(val) => updateField(['contact', 'hours', 'midweekKitchen'], val)}
-                  placeholder="Kitchen closes 23:00"
+                  placeholder="Kitchen closes 22:30"
                 />
                 <ContentField
                   label="Thursday Late Night (optional)"
@@ -557,7 +557,7 @@ export default function ContactEditorPage() {
                   description="Kitchen closing for weekend"
                   value={getValue(['contact', 'hours', 'weekendKitchen'])}
                   onChange={(val) => updateField(['contact', 'hours', 'weekendKitchen'], val)}
-                  placeholder="Kitchen closes 23:30"
+                  placeholder="Kitchen closes 23:00"
                 />
               </>
             )}
