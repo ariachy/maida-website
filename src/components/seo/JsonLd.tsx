@@ -203,6 +203,12 @@ export function MenuJsonLd({
 
   const isLive = (item: any) => item.active === true;
 
+  // A whole menu page can be switched off (pages[].active === false - SAJ Wraps since
+  // autumn 2026). The menu page hides it, so it must not be told to Google either.
+  const offPages = new Set(
+    (((menuData as any).pages ?? []) as any[]).filter((p) => p.active === false).map((p) => p.id)
+  );
+
   const toMenuItem = (item: any) => {
     const name = resolve(item, 'name') || item.id.replace(/-/g, ' ');
     const description = resolve(item, 'description');
@@ -222,6 +228,7 @@ export function MenuJsonLd({
   };
 
   const sections = [...menuData.categories]
+    .filter((category: any) => !offPages.has(category.page))
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((category) => {
       const inCategory = (menuData.items as any[])

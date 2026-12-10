@@ -40,37 +40,44 @@ export default function CookieConsent({ locale = 'en' }: CookieConsentProps) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6"
+            className="fixed bottom-0 left-0 right-0 z-[9999] p-3 md:p-6"
           >
-            <div className="max-w-3xl mx-auto bg-warm-white border border-sand rounded-2xl shadow-xl overflow-hidden">
-              <div className="p-5 md:p-6">
-                {/* Header */}
-                <div className="mb-4">
-                  <h3 className="text-lg md:text-xl font-display font-medium text-charcoal mb-2">
-                    {t.title}
-                  </h3>
-                  <p className="text-sm md:text-base text-stone leading-relaxed">
-                    {t.description}
-                  </p>
-                </div>
+            {/* Phones: one short paragraph and two equal buttons side by side (about 150px
+                tall, a sixth of the screen), so the page and its Book button stay visible.
+                Before Dec 2026 the box took 41% of a phone screen and hid the home page's
+                Book button. Larger screens keep the title and the Preferences button; on
+                desktop the box sits bottom-left, clear of the centred Book button. */}
+            <div className="max-w-3xl mx-auto lg:max-w-sm lg:ml-0 lg:mr-auto bg-warm-white border border-sand rounded-2xl shadow-xl overflow-hidden">
+              <div className="p-4 md:p-6">
+                <h3 className="hidden md:block text-xl font-display font-medium text-charcoal mb-2">
+                  {t.title}
+                </h3>
+                <p className="text-[13px] leading-snug md:text-base md:leading-relaxed text-stone">
+                  {t.description}{' '}
+                  <button
+                    onClick={openPreferences}
+                    className="md:hidden text-charcoal underline underline-offset-2"
+                  >
+                    {t.managePreferences}
+                  </button>
+                </p>
 
-                {/* Buttons */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-5">
+                <div className="flex items-center gap-2 md:gap-3 mt-3 md:mt-5">
                   <button
                     onClick={rejectAll}
-                    className="px-5 py-2.5 text-sm font-medium text-charcoal hover:text-charcoal/70 transition-colors order-3 sm:order-1"
+                    className="flex-1 md:flex-none px-4 md:px-5 py-2.5 text-sm font-medium text-charcoal border border-charcoal/25 hover:border-charcoal/50 rounded-full transition-colors"
                   >
                     {t.rejectAll}
                   </button>
                   <button
                     onClick={openPreferences}
-                    className="px-5 py-2.5 text-sm font-medium text-charcoal border border-charcoal/20 hover:border-charcoal/40 hover:bg-sand/30 rounded-full transition-all order-2"
+                    className="hidden md:inline-flex px-5 py-2.5 text-sm font-medium text-charcoal hover:text-charcoal/70 transition-colors"
                   >
                     {t.managePreferences}
                   </button>
                   <button
                     onClick={acceptAll}
-                    className="px-6 py-2.5 text-sm font-medium bg-terracotta hover:bg-terracotta/90 text-warm-white rounded-full transition-colors sm:ml-auto order-1 sm:order-3"
+                    className="flex-1 md:flex-none px-4 md:px-6 py-2.5 text-sm font-medium bg-terracotta hover:bg-terracotta/90 text-warm-white rounded-full transition-colors md:ml-auto"
                   >
                     {t.acceptAll}
                   </button>
