@@ -25,8 +25,8 @@ export default function Hero({ translations }: HeroProps) {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero/maida-table.webp"
-          alt="Maída Table Setup"
+          src="/images/hero/maida-bar.webp"
+          alt="The bar at Maída"
           fill
           sizes="100vw"
           className="object-cover"

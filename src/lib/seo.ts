@@ -75,7 +75,7 @@ export function generatePageMetadata({
   image?: string;
 }): Metadata {
   const alternates = generateAlternates(path, locale);
-  const ogImage = image || '/images/og-image.jpg';
+  const ogImage = image || '/images/og-image-bar.jpg';
 
   return {
     title,

@@ -114,7 +114,7 @@ export async function generateMetadata({
         'A gathering place for shared plates, natural wines, and evenings that linger. Cais do Sodré, Lisbon.',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: '/images/og-image-bar.jpg',
           width: 1200,
           height: 630,
           alt: 'Maída restaurant - Mediterranean flavours with Lebanese soul',
@@ -126,7 +126,7 @@ export async function generateMetadata({
       title: 'Maída - Mediterranean Flavours. Lebanese Soul',
       description:
         'A gathering place for shared plates, natural wines, and evenings that linger.',
-      images: ['/images/og-image.jpg'],
+      images: ['/images/og-image-bar.jpg'],
     },
     robots: {
       index: true,
@@ -163,7 +163,7 @@ export default async function LocaleRootLayout({
         {/* Preload hero image - CRITICAL for LCP */}
         <link
           rel="preload"
-          href="/images/hero/maida-table.webp"
+          href="/images/hero/maida-bar.webp"
           as="image"
           type="image/webp"
         />
