@@ -85,15 +85,15 @@
         "image": "/images/drinks/cocktail-making-sm.webp"
       },
       {
-        "id": "zhourat-tea",
-        "name": "Zhourat Tea",
-        "description": "Traditional Lebanese herbal blend.",
+        "id": "teas",
+        "name": "Special teas",
+        "description": "Zhourat, Maída tea, Moroccan tea and more.",
         "image": "/images/drinks/zhourat-tea.webp"
       },
       {
-        "id": "cortado",
-        "name": "Cortado",
-        "description": "Espresso, steamed milk.",
+        "id": "coffees",
+        "name": "Specialty coffee",
+        "description": "Lebanese coffee, lavender coffee, café blanc, espresso and more.",
         "image": "/images/drinks/coffee-cortado.webp"
       }
     ]
