@@ -189,7 +189,7 @@ export default function ReserveClient({
   return (
     <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-28 md:pt-36 pb-20">
       <div className="w-full max-w-sm text-center">
-        {/* Photo: the home-page hero, already preloaded on every page by the layout.
+        {/* Photo: the bar interior (same as the Contact hero).
             Rendered straight away (no fade-in) so it never sits blank on a slow phone. */}
         <div className="relative w-full aspect-[2/1] overflow-hidden rounded-xl">
           <Image

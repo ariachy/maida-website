@@ -163,7 +163,7 @@ export default async function LocaleRootLayout({
         {/* Preload hero image - CRITICAL for LCP */}
         <link
           rel="preload"
-          href="/images/hero/maida-bar.webp"
+          href="/images/hero/maida-table.webp"
           as="image"
           type="image/webp"
         />
