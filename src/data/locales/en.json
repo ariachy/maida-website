@@ -102,10 +102,10 @@
     "headline1": "FIND",
     "headline2": "US",
     "hours": {
-      "monWedThuSun": "Wed - Mon: 18:00 - 23:30",
+      "monWedThuSun": "Wed - Sun: 18:00 - 23:30",
       "friday": "Fri - Sat: 18:00 till late (02:00)",
       "saturday": "Fri & Sat till late (02:00)",
-      "closed": "Tuesday: Closed",
+      "closed": "Monday & Tuesday: Closed",
       "kitchenCloses": "Kitchen closes"
     },
     "address": {
@@ -839,7 +839,7 @@
     },
     "hours": {
       "label": "Hours",
-      "value": "Wed - Mon: 18:00 - 23:30 · Fri & Sat till late (02:00)"
+      "value": "Wed - Sun: 18:00 - 23:30 · Fri & Sat till late (02:00)"
     },
     "contact": {
       "label": "Contact",
@@ -857,8 +857,8 @@
     "navigate": "Navigate",
     "discover": "Discover",
     "hours": "Hours",
-    "hoursValue": "Wed - Mon: 18:00 - 23:30 · Fri & Sat till late (02:00)",
-    "closed": "Tuesday: Closed",
+    "hoursValue": "Wed - Sun: 18:00 - 23:30 · Fri & Sat till late (02:00)",
+    "closed": "Monday & Tuesday: Closed",
     "contact": "Contact",
     "reservations": "Reservations",
     "giftCards": "Gift Cards",
@@ -932,8 +932,8 @@
     "hours": {
       "title": "Opening Hours",
       "closedText": "Closed",
-      "closed": "Tuesday: Closed",
-      "midweek": "Wed - Mon: 18:00 - 23:30",
+      "closed": "Monday & Tuesday: Closed",
+      "midweek": "Wed - Sun: 18:00 - 23:30",
       "midweekKitchen": "Kitchen closes 23:00",
       "thursday": "",
       "weekend": "Fri - Sat: 18:00 till late (02:00)",
@@ -1071,7 +1071,7 @@
     "title": "Reserve",
     "cta": "Reserve now",
     "loading": "Opening…",
-    "hoursOpen": "Open daily except Tuesday",
+    "hoursOpen": "Open Wednesday to Sunday",
     "hoursTime": "18:00 - 23:30",
     "hoursWeekend": "Fri & Sat till late (02:00)",
     "djPill": "Maída Sessions",

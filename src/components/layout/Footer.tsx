@@ -35,13 +35,13 @@ export default function Footer({ translations, locale }: FooterProps) {
   // origin of the contradiction with the JSON-LD.
   const hoursSrc = contact?.hours || {};
   const hours = {
-    midweek: getLabel(hoursSrc, 'midweek', 'Wed - Mon: 18:00 - 23:30'),
+    midweek: getLabel(hoursSrc, 'midweek', 'Wed - Sun: 18:00 - 23:30'),
     midweekKitchen: getLabel(hoursSrc, 'midweekKitchen', 'Kitchen closes 23:00'),
     // Thursday late night is optional: shown only while the admin field has text.
     thursday: typeof hoursSrc.thursday === 'string' ? hoursSrc.thursday.trim() : '',
     weekend: getLabel(hoursSrc, 'weekend', 'Fri - Sat: 18:00 till late (02:00)'),
     weekendKitchen: getLabel(hoursSrc, 'weekendKitchen', 'Kitchen closes 23:30'),
-    closed: getLabel(hoursSrc, 'closed', 'Tuesday: Closed'),
+    closed: getLabel(hoursSrc, 'closed', 'Monday & Tuesday: Closed'),
   };
 
   return (

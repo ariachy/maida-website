@@ -522,14 +522,14 @@ export default function ContactEditorPage() {
                   description="Printed as its own line (Reserve page prints it as 'Tuesday · Closed')"
                   value={getValue(['contact', 'hours', 'closed'])}
                   onChange={(val) => updateField(['contact', 'hours', 'closed'], val)}
-                  placeholder="Tuesday: Closed"
+                  placeholder="Monday & Tuesday: Closed"
                 />
                 <ContentField
                   label="Midweek Hours"
-                  description="Wed - Mon line. Keep the 'Days: hours' shape - the Reserve page prints the colon as ' · '"
+                  description="Wed - Sun line. Keep the 'Days: hours' shape - the Reserve page prints the colon as ' · '"
                   value={getValue(['contact', 'hours', 'midweek'])}
                   onChange={(val) => updateField(['contact', 'hours', 'midweek'], val)}
-                  placeholder="Wed - Mon: 18:00 - 23:30"
+                  placeholder="Wed - Sun: 18:00 - 23:30"
                 />
                 <ContentField
                   label="Midweek Kitchen Note"

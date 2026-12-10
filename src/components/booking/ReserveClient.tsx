@@ -53,7 +53,7 @@ export default function ReserveClient({
 
   // Opening hours are single-sourced from contact.hours in the locale dictionaries - 
   // the same keys the footer and the contact page render, edited in the admin under
-  // Content → Contact → Opening Hours. The dictionary stores them in "Wed - Mon: 18:00"
+  // Content → Contact → Opening Hours. The dictionary stores them in "Wed - Sun: 18:00"
   // form; this page prints the first ": " as " · " to keep its own look.
   const hoursSrc: Record<string, any> = translations?.contact?.hours || {};
   const hourLine = (key: string, fallback: string): string => {
@@ -72,14 +72,14 @@ export default function ReserveClient({
     title: isPt ? 'RESERVAR' : 'RESERVE',
     cta: isPt ? 'Reservar mesa' : 'Book a table',
     loading: isPt ? 'A abrir…' : 'Opening…',
-    hoursWeekdays: hourLine('midweek', isPt ? 'Qua - Seg: 18:00 - 23:30' : 'Wed - Mon: 18:00 - 23:30'),
+    hoursWeekdays: hourLine('midweek', isPt ? 'Qua - Dom: 18:00 - 23:30' : 'Wed - Sun: 18:00 - 23:30'),
     hoursThursday: thursdayLine,
     hoursWeekend: hourLine(
       'weekend',
       isPt ? 'Sex - Sáb: 18:00 até tarde (02:00)' : 'Fri - Sat: 18:00 till late (02:00)'
     ),
-    kitchenWeekdays: hourLine('midweekKitchen', isPt ? 'Cozinha fecha às 23:00' : 'Kitchen closes 23:00'),
-    kitchenWeekend: hourLine('weekendKitchen', isPt ? 'Cozinha fecha às 23:30' : 'Kitchen closes 23:30'),
+    kitchenWeekdays: hourLine('midweekKitchen', isPt ? 'Cozinha fecha às 23:00' : 'Kitchen closes 22:30'),
+    kitchenWeekend: hourLine('weekendKitchen', isPt ? 'Cozinha fecha às 23:30' : 'Kitchen closes 23:00'),
     djPill: 'Maída Sessions',
     // Booking terms (card guarantee, cancellation window, admission) printed under the
     // Book button: a small label plus one short line per bullet. Admin: Content → Contact
@@ -96,7 +96,7 @@ export default function ReserveClient({
     )
       .map((l) => l.trim())
       .filter(Boolean) as string[],
-    closedLine: hourLine('closed', isPt ? 'Terça: Fechado' : 'Tuesday: Closed'),
+    closedLine: hourLine('closed', isPt ? 'Segunda e terça: Fechado' : 'Monday & Tuesday: Closed'),
     // Large-group threshold aligned with the contact form. It disagreed on both sides
     // before: this box said one number, contact.subjects.reservation said another.
     phoneBoxLabel: isPt

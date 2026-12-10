@@ -5,9 +5,9 @@ import type { MenuData } from '@/lib/content';
 /**
  * CANONICAL OPENING HOURS — single source of truth for structured data.
  *
- * Confirmed with the restaurant 2026-07-17:
- *   Tuesday                closed (absent from this list = closed)
- *   Wed, Thu, Sun, Mon     18:00 – 23:30   (kitchen closes 23:00)
+ * Confirmed with the restaurant 2026-12-10 (was Wed-Mon until then):
+ *   Monday, Tuesday        closed (absent from this list = closed)
+ *   Wed, Thu, Sun          18:00 – 23:30   (kitchen closes 23:00)
  *   Fri, Sat               18:00 – 02:00   (kitchen closes 23:30)
  *
  * Thursday late night (#MeetMeAtMaída, close 01:30) is a switch: it is on only while
@@ -32,8 +32,8 @@ function openingHours(thursdayLate: boolean) {
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: thursdayLate
-        ? ['Wednesday', 'Sunday', 'Monday']
-        : ['Wednesday', 'Thursday', 'Sunday', 'Monday'],
+        ? ['Wednesday', 'Sunday']
+        : ['Wednesday', 'Thursday', 'Sunday'],
       opens: '18:00',
       closes: '23:30',
     },
@@ -56,7 +56,7 @@ function openingHours(thursdayLate: boolean) {
       opens: '18:00',
       closes: '02:00',
     },
-    // Tuesday absent = closed.
+    // Monday and Tuesday absent = closed.
   ];
 }
 
