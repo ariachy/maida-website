@@ -27,7 +27,18 @@
     "subtitle": "Um lugar de encontro para pratos partilhados, vinhos naturais e noites que se prolongam.",
     "cta": "Reservar Mesa",
     "viewMenu": "Ver Menu",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "intro": "Restaurante e bar mediterrânico-libanês no Cais do Sodré: pratos para partilhar, pão feito na casa, cocktails com sabores libaneses e DJs ao fim da semana.",
+    "address": "Rua da Boavista 66 · Cais do Sodré",
+    "hoursMidweekDays": "Qua, Qui, Dom",
+    "hoursMidweekTime": "18:00–23:30",
+    "hoursWeekendDays": "Sex – Sáb",
+    "hoursWeekendTime": "18:00–02:00",
+    "hoursClosedDays": "Seg e Ter",
+    "hoursClosedLabel": "Encerrado",
+    "sessionsLabel": "Maída Sessions",
+    "groupsLabel": "Grupos e eventos",
+    "image": ""
   },
   "homeStory": {
     "headline1": "DAS",

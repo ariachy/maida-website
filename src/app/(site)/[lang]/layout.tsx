@@ -160,13 +160,6 @@ export default async function LocaleRootLayout({
   return (
     <html lang={htmlLang(locale)} className={`${fraunces.variable} ${dmSans.variable} ${jost.variable}`}>
       <head>
-        {/* Preload hero image - CRITICAL for LCP */}
-        <link
-          rel="preload"
-          href="/images/hero/maida-table.webp"
-          as="image"
-          type="image/webp"
-        />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://maps.googleapis.com" />
         <link rel="dns-prefetch" href="https://js.stripe.com" />

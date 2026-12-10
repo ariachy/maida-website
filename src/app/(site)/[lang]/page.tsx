@@ -6,7 +6,6 @@ import { getServerTranslations } from '@/lib/translations';
 
 // Components
 import Hero from '@/components/sections/Hero';
-import HeroCTA from '@/components/sections/HeroCTA';
 import Story from '@/components/sections/Story';
 import MenuHighlights from '@/components/sections/MenuHighlights';
 import Visit from '@/components/sections/Visit';
@@ -55,8 +54,7 @@ export default async function HomePage({
 
   return (
     <div className="overflow-x-hidden">
-      <Hero translations={translations} />
-      <HeroCTA translations={translations} locale={locale} />
+      <Hero translations={translations} locale={locale} />
       <Story translations={translations} locale={locale} />
       <MenuHighlights translations={translations} locale={locale} />
       <Visit translations={translations} locale={locale} />

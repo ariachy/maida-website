@@ -22,7 +22,7 @@ export default function HomepageEditorPage() {
 
   // Sections for navigation
   const sections = [
-    { id: 'hero', label: 'Hero Section', description: 'Main banner and tagline' },
+    { id: 'hero', label: 'Hero Section', description: 'Photo, tagline, hours strip and buttons' },
     { id: 'homeStory', label: 'Story Preview', description: 'About section preview' },
     { id: 'homeMenu', label: 'Menu Preview', description: 'Featured dishes section' },
     { id: 'homeVisit', label: 'Visit Section', description: 'Location and hours' },
@@ -296,30 +296,86 @@ export default function HomepageEditorPage() {
                 </div>
 
                 <ContentField
-                  label="Subtitle"
-                  description="Descriptive text below the main title"
-                  value={getValue(['hero', 'subtitle'])}
-                  onChange={(val) => updateField(['hero', 'subtitle'], val)}
+                  label="Short description"
+                  description="One or two sentences under the hours: what Maída is. Shown on the dark band below the photo."
+                  value={getValue(['hero', 'intro'])}
+                  onChange={(val) => updateField(['hero', 'intro'], val)}
                   multiline
-                  required
                 />
+                <ContentField
+                  label="Address line"
+                  description="Shown above the hours (e.g. 'Rua da Boavista 66 · Cais do Sodré')"
+                  value={getValue(['hero', 'address'])}
+                  onChange={(val) => updateField(['hero', 'address'], val)}
+                  placeholder="Rua da Boavista 66 · Cais do Sodré"
+                />
+
+                <div className="mt-2 mb-2 text-sm font-medium text-[#2C2C2C]">Opening hours strip (three columns)</div>
+                <p className="text-xs text-[#6B6B6B] mb-3">Keep these in step with the hours in Contact and the footer.</p>
+                <div className="grid grid-cols-2 gap-4">
+                  <ContentField
+                    label="Column 1 - days"
+                    value={getValue(['hero', 'hoursMidweekDays'])}
+                    onChange={(val) => updateField(['hero', 'hoursMidweekDays'], val)}
+                    placeholder="Wed, Thu, Sun"
+                  />
+                  <ContentField
+                    label="Column 1 - time"
+                    value={getValue(['hero', 'hoursMidweekTime'])}
+                    onChange={(val) => updateField(['hero', 'hoursMidweekTime'], val)}
+                    placeholder="18:00–23:30"
+                  />
+                  <ContentField
+                    label="Column 2 - days"
+                    value={getValue(['hero', 'hoursWeekendDays'])}
+                    onChange={(val) => updateField(['hero', 'hoursWeekendDays'], val)}
+                    placeholder="Fri – Sat"
+                  />
+                  <ContentField
+                    label="Column 2 - time"
+                    value={getValue(['hero', 'hoursWeekendTime'])}
+                    onChange={(val) => updateField(['hero', 'hoursWeekendTime'], val)}
+                    placeholder="18:00–02:00"
+                  />
+                  <ContentField
+                    label="Column 3 - days"
+                    value={getValue(['hero', 'hoursClosedDays'])}
+                    onChange={(val) => updateField(['hero', 'hoursClosedDays'], val)}
+                    placeholder="Mon & Tue"
+                  />
+                  <ContentField
+                    label="Column 3 - text"
+                    value={getValue(['hero', 'hoursClosedLabel'])}
+                    onChange={(val) => updateField(['hero', 'hoursClosedLabel'], val)}
+                    placeholder="Closed"
+                  />
+                </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <ContentField
-                    label="Primary Button Text"
-                    description="Main call-to-action button"
-                    value={getValue(['hero', 'cta'])}
-                    onChange={(val) => updateField(['hero', 'cta'], val)}
-                    placeholder="Reserve a Table"
+                    label="Maída Sessions button"
+                    description="Links to the Maída Sessions page"
+                    value={getValue(['hero', 'sessionsLabel'])}
+                    onChange={(val) => updateField(['hero', 'sessionsLabel'], val)}
+                    placeholder="Maída Sessions"
                   />
                   <ContentField
-                    label="Secondary Button Text"
-                    description="Link to menu page"
-                    value={getValue(['hero', 'viewMenu'])}
-                    onChange={(val) => updateField(['hero', 'viewMenu'], val)}
-                    placeholder="View Menu"
+                    label="Groups button"
+                    description="Links to Groups and events on the reserve page"
+                    value={getValue(['hero', 'groupsLabel'])}
+                    onChange={(val) => updateField(['hero', 'groupsLabel'], val)}
+                    placeholder="Groups and events"
                   />
                 </div>
+                <p className="text-xs text-[#6B6B6B] mb-4">The Book a table and Menu buttons use the same words as the top menu.</p>
+
+                <ContentField
+                  label="Background photo (optional)"
+                  description="Leave empty to use the candle-lit room. To change it, upload a photo in Media and paste its path here (e.g. /uploads/....webp). Use a new file name each time so returning visitors see the change."
+                  value={getValue(['hero', 'image'])}
+                  onChange={(val) => updateField(['hero', 'image'], val)}
+                  placeholder="/images/hero/maida-candles-2400.webp"
+                />
               </>
             )}
 

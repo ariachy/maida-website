@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 interface ContentFieldProps {
   label: string;
-  description: string;
+  description?: string;
   value: string;
   onChange: (value: string) => void;
   multiline?: boolean;
@@ -37,7 +37,7 @@ const ContentField = memo(function ContentField({
         {label}
         {required && <span className="text-red-500 ml-1">*</span>}
       </label>
-      <p className="text-xs text-[#9CA3AF] mb-2">{description}</p>
+      {description ? <p className="text-xs text-[#9CA3AF] mb-2">{description}</p> : null}
       {multiline ? (
         <textarea
           value={value}

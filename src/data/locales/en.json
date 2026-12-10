@@ -27,7 +27,18 @@
     "subtitle": "A gathering place for shared plates, natural wines, and evenings that linger.",
     "cta": "Reserve a Table",
     "viewMenu": "View Menu",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "intro": "Mediterranean-Lebanese restaurant and bar in Cais do Sodré: plates for sharing, bread baked in-house, cocktails with Lebanese flavours, and DJs later in the week.",
+    "address": "Rua da Boavista 66 · Cais do Sodré",
+    "hoursMidweekDays": "Wed, Thu, Sun",
+    "hoursMidweekTime": "18:00–23:30",
+    "hoursWeekendDays": "Fri – Sat",
+    "hoursWeekendTime": "18:00–02:00",
+    "hoursClosedDays": "Mon & Tue",
+    "hoursClosedLabel": "Closed",
+    "sessionsLabel": "Maída Sessions",
+    "groupsLabel": "Groups and events",
+    "image": ""
   },
   "homeStory": {
     "headline1": "FROM",
