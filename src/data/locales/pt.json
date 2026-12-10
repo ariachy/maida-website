@@ -1016,10 +1016,10 @@
       "closedText": "Fechado",
       "closed": "Segunda e terça: Fechado",
       "midweek": "Qua - Dom: 18:00 - 23:30",
-      "midweekKitchen": "Cozinha fecha às 22:30",
+      "midweekKitchen": "Cozinha fecha às 23:00",
       "thursday": "",
       "weekend": "Sex - Sáb: 18:00 até tarde (02:00)",
-      "weekendKitchen": "Cozinha fecha às 23:00"
+      "weekendKitchen": "Cozinha fecha às 23:30"
     },
     "location": {
       "title": "Localização",

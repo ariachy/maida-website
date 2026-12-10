@@ -78,8 +78,8 @@ export default function ReserveClient({
       'weekend',
       isPt ? 'Sex - Sáb: 18:00 até tarde (02:00)' : 'Fri - Sat: 18:00 till late (02:00)'
     ),
-    kitchenWeekdays: hourLine('midweekKitchen', isPt ? 'Cozinha fecha às 22:30' : 'Kitchen closes 22:30'),
-    kitchenWeekend: hourLine('weekendKitchen', isPt ? 'Cozinha fecha às 23:00' : 'Kitchen closes 23:00'),
+    kitchenWeekdays: hourLine('midweekKitchen', isPt ? 'Cozinha fecha às 23:00' : 'Kitchen closes 22:30'),
+    kitchenWeekend: hourLine('weekendKitchen', isPt ? 'Cozinha fecha às 23:30' : 'Kitchen closes 23:00'),
     djPill: 'Maída Sessions',
     // Booking terms (card guarantee, cancellation window, admission) printed under the
     // Book button: a small label plus one short line per bullet. Admin: Content → Contact

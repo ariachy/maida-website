@@ -536,7 +536,7 @@ export default function ContactEditorPage() {
                   description="Kitchen closing for midweek"
                   value={getValue(['contact', 'hours', 'midweekKitchen'])}
                   onChange={(val) => updateField(['contact', 'hours', 'midweekKitchen'], val)}
-                  placeholder="Kitchen closes 22:30"
+                  placeholder="Kitchen closes 23:00"
                 />
                 <ContentField
                   label="Thursday Late Night (optional)"
@@ -557,7 +557,7 @@ export default function ContactEditorPage() {
                   description="Kitchen closing for weekend"
                   value={getValue(['contact', 'hours', 'weekendKitchen'])}
                   onChange={(val) => updateField(['contact', 'hours', 'weekendKitchen'], val)}
-                  placeholder="Kitchen closes 23:00"
+                  placeholder="Kitchen closes 23:30"
                 />
               </>
             )}

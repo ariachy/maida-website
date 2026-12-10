@@ -928,10 +928,10 @@
       "closedText": "Closed",
       "closed": "Monday & Tuesday: Closed",
       "midweek": "Wed - Sun: 18:00 - 23:30",
-      "midweekKitchen": "Kitchen closes 22:30",
+      "midweekKitchen": "Kitchen closes 23:00",
       "thursday": "",
       "weekend": "Fri - Sat: 18:00 till late (02:00)",
-      "weekendKitchen": "Kitchen closes 23:00"
+      "weekendKitchen": "Kitchen closes 23:30"
     },
     "location": {
       "title": "Location",
