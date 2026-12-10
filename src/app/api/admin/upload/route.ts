@@ -21,9 +21,8 @@ const IMAGE_SIZES = {
 // Define which images are used where (for usage tracking)
 const IMAGE_USAGE_MAP: Record<string, string[]> = {
   // Hero images
-  '/images/hero/maida-table.webp': ['Homepage Hero'],
+  '/images/hero/maida-bar.webp': ['Homepage Hero', 'Reserve Page', 'Contact Page Hero'],
   '/images/hero/facade-night.webp': ['Homepage Hero (alt)'],
-  '/images/hero/maida-bar.webp': ['Contact Page Hero'],
   '/images/hero/maida-saj-setup.webp': ['Story Page Hero'],
   '/images/hero/maida-sign.webp': ['Story Page'],
 

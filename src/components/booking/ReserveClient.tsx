@@ -152,8 +152,8 @@ export default function ReserveClient({
           : '4.8 ★ on Google',
     placeLine: isPt ? 'Rua da Boavista 66 · Cais do Sodré' : 'Rua da Boavista 66 · Cais do Sodré',
     photoAlt: isPt
-      ? 'Mesa da Maída com pratos libaneses para partilhar e cocktails'
-      : 'A table at Maída with Lebanese sharing plates and cocktails',
+      ? 'O bar da Maída, na Rua da Boavista'
+      : 'The bar at Maída on Rua da Boavista',
     unavailable: isPt
       ? 'O sistema de reservas demorou a responder. Tente novamente ou ligue-nos.'
       : 'The booking system is taking a moment. Try again, or give us a call.',
@@ -193,7 +193,7 @@ export default function ReserveClient({
             Rendered straight away (no fade-in) so it never sits blank on a slow phone. */}
         <div className="relative w-full aspect-[2/1] overflow-hidden rounded-xl">
           <Image
-            src="/images/hero/maida-table.webp"
+            src="/images/hero/maida-bar.webp"
             alt={t.photoAlt}
             fill
             sizes="(min-width: 640px) 384px, 100vw"

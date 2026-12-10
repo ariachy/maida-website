@@ -133,7 +133,7 @@ export function RestaurantJsonLd({
       inLanguage: bcp47(locale),
     },
 
-    image: [`${BASE}/images/og-image.jpg`, `${BASE}/images/hero/hero-1.jpg`],
+    image: [`${BASE}/images/og-image-bar.jpg`, `${BASE}/images/hero/hero-1.jpg`],
 
     sameAs: [
       'https://www.instagram.com/maida_lisbon',
