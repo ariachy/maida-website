@@ -154,7 +154,7 @@ export default function ContactEditorPage() {
     { id: 'subjects', label: 'Subject Options', description: 'Dropdown options for subject' },
     { id: 'info', label: 'Contact Info', description: 'Address, phone, email' },
     { id: 'hours', label: 'Opening Hours', description: 'Reserve page, contact page and footer' },
-    { id: 'reserve', label: 'Reserve Page', description: 'Booking policy note under the Book button' },
+    { id: 'reserve', label: 'Reserve Page', description: 'Rating line, booking terms, groups box' },
     { id: 'location', label: 'Location', description: 'Map section labels' },
   ];
 
@@ -451,6 +451,13 @@ export default function ContactEditorPage() {
                   </p>
                 </div>
 
+                <ContentField
+                  label="Rating Line"
+                  description="Short line under the RESERVE title, before the street (e.g. 4.8 ★ on Google / 4,8 ★ no Google). It links to the Google Maps listing. Keep it in line with the Google profile. Leave EMPTY to show only the street."
+                  value={getValue(['reserve', 'ratingLine'])}
+                  onChange={(val) => updateField(['reserve', 'ratingLine'], val)}
+                  placeholder="(street only)"
+                />
                 <ContentField
                   label="Booking Terms Title"
                   description="Small label above the lines (e.g. Booking terms / Condições de reserva)"

@@ -4,8 +4,11 @@
  * ReserveClient - the /[lang]/reserve landing page body.
  *
  * Purpose-built for Google Ads / Meta Ads traffic. Layout (top to bottom):
- * title → hours (with DJ pill) → Reserve now button → booking terms → groups box
- * (WhatsApp button + phone, anchor #groups) → directions. No emblem; the navbar carries the wordmark.
+ * photo → title → trust line (Google rating + street, Cais do Sodré) → hours (with DJ
+ * pill) → Book button + WhatsApp line → booking terms → groups box (WhatsApp button +
+ * phone, anchor #groups) → directions. Since Dec 2026 the photo and trust line sit on
+ * the first phone screen, because most paid visitors arrive from a Google search and
+ * have never seen Maída. No emblem; the navbar carries the wordmark.
  *
  * Booking opens on the visitor's click (no auto-open). In the default
  * 'redirect' mode the click opens TheFork in a new tab; nothing from
@@ -17,6 +20,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Locale } from '@/lib/i18n';
 import {
@@ -136,6 +140,20 @@ export default function ReserveClient({
       ? 'Olá Maída! Gostaria de reservar uma mesa. Data: … Hora: … Número de pessoas: …'
       : 'Hi Maída! I would like to book a table. Date: … Time: … Number of guests: …',
     directions: isPt ? 'Como chegar' : 'Directions',
+    // Trust line under the title: Google rating (links to the Maps listing, where the
+    // reviews are) + street and neighbourhood. Admin: Content → Contact → Reserve Page →
+    // "Rating Line". Key missing = the default below; saved EMPTY = the rating is hidden
+    // and only the street prints. Keep it in line with the Google profile.
+    ratingLine:
+      typeof translations?.reserve?.ratingLine === 'string'
+        ? translations.reserve.ratingLine.trim()
+        : isPt
+          ? '4,8 ★ no Google'
+          : '4.8 ★ on Google',
+    placeLine: isPt ? 'Rua da Boavista 66 · Cais do Sodré' : 'Rua da Boavista 66 · Cais do Sodré',
+    photoAlt: isPt
+      ? 'Mesa da Maída com pratos libaneses para partilhar e cocktails'
+      : 'A table at Maída with Lebanese sharing plates and cocktails',
     unavailable: isPt
       ? 'O sistema de reservas demorou a responder. Tente novamente ou ligue-nos.'
       : 'The booking system is taking a moment. Try again, or give us a call.',
@@ -149,6 +167,10 @@ export default function ReserveClient({
 
   const onPhoneClick = () => trackBookingEvent('phone_click');
   const onDirectionsClick = () => trackBookingEvent('directions_click');
+  // The rating opens the Google Maps listing: counted as a directions click with its own
+  // place, so GTM needs no change and the GA4 report can still tell the two apart.
+  const onRatingClick = () =>
+    trackBookingEvent('directions_click', { cta_location: 'reserve_rating', locale });
   // Same event name + params as the footer WhatsApp link, so GTM needs no change.
   const onGroupsWhatsappClick = () =>
     track('whatsapp_click', { cta_location: 'reserve_groups', locale });
@@ -165,25 +187,52 @@ export default function ReserveClient({
   )}`;
 
   return (
-    <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-32 md:pt-40 pb-20">
+    <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-28 md:pt-36 pb-20">
       <div className="w-full max-w-sm text-center">
+        {/* Photo: the home-page hero, already preloaded on every page by the layout.
+            Rendered straight away (no fade-in) so it never sits blank on a slow phone. */}
+        <div className="relative w-full aspect-[2/1] overflow-hidden rounded-xl">
+          <Image
+            src="/images/hero/maida-table.webp"
+            alt={t.photoAlt}
+            fill
+            sizes="(min-width: 640px) 384px, 100vw"
+            className="object-cover"
+            priority
+            unoptimized
+          />
+        </div>
+
         {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <h1 className="font-display text-fluid-3xl text-charcoal tracking-[0.12em]">
-            {t.title}
-          </h1>
-        </motion.div>
+        <h1 className="mt-6 font-display text-fluid-3xl text-charcoal tracking-[0.12em]">
+          {t.title}
+        </h1>
+
+        {/* Trust line: Google rating + where */}
+        <p className="mt-2 text-xs text-stone">
+          {t.ratingLine && (
+            <>
+              <a
+                href={RESTAURANT_INFO.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onRatingClick}
+                className="text-charcoal hover:text-terracotta transition-colors"
+              >
+                {t.ratingLine}
+              </a>
+              <span aria-hidden="true"> · </span>
+            </>
+          )}
+          {t.placeLine}
+        </p>
 
         {/* Hours */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-12 mb-14"
+          className="mt-6 mb-8"
         >
           <p className="text-sm text-charcoal">{t.hoursWeekdays}</p>
           <p className="text-xs text-stone mt-0.5">{t.kitchenWeekdays}</p>

@@ -1,7 +1,7 @@
 export const consentTranslations = {
   en: {
     title: "Your table, your choice",
-    description: "We use cookies to enhance your experience and understand how you found us. You can customize your preferences below.",
+    description: "We use cookies to improve your visit and to see how you found us.",
     acceptAll: "Accept all",
     rejectAll: "Decline",
     managePreferences: "Preferences",
@@ -31,7 +31,7 @@ export const consentTranslations = {
   },
   pt: {
     title: "A sua mesa, a sua escolha",
-    description: "Utilizamos cookies para melhorar a sua experiência e perceber como nos encontrou. Pode personalizar as suas preferências abaixo.",
+    description: "Usamos cookies para melhorar a sua visita e perceber como nos encontrou.",
     acceptAll: "Aceitar todos",
     rejectAll: "Recusar",
     managePreferences: "Preferências",
