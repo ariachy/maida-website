@@ -14,13 +14,26 @@ export default function NavigationLoader() {
     setIsNavigating(false);
   }, [pathname, searchParams]);
 
+  // Safety net: never leave the veil up for more than 8 seconds, whatever started it.
+  useEffect(() => {
+    if (!isNavigating) return;
+    const id = setTimeout(() => setIsNavigating(false), 8000);
+    return () => clearTimeout(id);
+  }, [isNavigating]);
+
   useEffect(() => {
     // Listen for clicks on links to show loading state immediately
     const handleClick = (e: MouseEvent) => {
+      // A click that does not leave the page must not start the loading veil, because only a
+      // page change clears it. Opening in a new tab (Ctrl, Cmd, Shift, middle button) stays here.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const target = e.target as HTMLElement;
       const link = target.closest('a');
       
-      if (link) {
+      // data-stay marks a link whose click is handled on the page itself. Example: on the
+      // phone first screen the first tap on "plates" only picks the word (found 11 Dec 2026:
+      // the veil and the loading line stayed on screen after that tap).
+      if (link && link.dataset.stay !== 'true') {
         const href = link.getAttribute('href');
         // Only show loader for internal navigation (not external links or anchors)
         if (href && href.startsWith('/') && !href.startsWith('/#')) {
@@ -32,8 +45,9 @@ export default function NavigationLoader() {
       }
     };
 
-    document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
+    // Capture phase: read data-stay before the page's own click handler changes it.
+    document.addEventListener('click', handleClick, true);
+    return () => document.removeEventListener('click', handleClick, true);
   }, [pathname]);
 
   return (

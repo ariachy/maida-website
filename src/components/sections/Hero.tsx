@@ -158,7 +158,8 @@ export default function Hero({ translations, locale }: HeroProps) {
                     }
                   }}
                   aria-label={`${w.word.replace(/[,.]$/, '')}: ${w.label}`}
-                  className={`block text-[clamp(44px,14.6vw,64px)] leading-[1.02] tracking-[-0.015em] transition-colors duration-700 ${k === 2 ? 'italic' : ''}`}
+                  data-stay={on ? undefined : 'true'}
+                  className={`block text-[clamp(32px,10.2vw,44px)] leading-[1.02] tracking-[-0.015em] transition-colors duration-700 ${k === 2 ? 'italic' : ''}`}
                   style={{ color: on ? (k === 2 ? '#f79c77' : '#FEFCF9') : 'rgba(254, 252, 249, 0.45)' }}
                 >
                   {w.word}
