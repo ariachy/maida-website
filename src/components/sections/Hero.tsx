@@ -13,51 +13,22 @@
  *   A fine outlined "Reserve a table" button, hours and address in the bottom corners.
  *   The navbar is transparent over this screen (see Navbar.tsx, homepage only).
  *
- * Photos live in /public/images/home-hero/ — static images are cached for a year,
- * so a changed photo needs a NEW file name, not an overwrite.
- * Every text has an EN and PT fallback, and can be overridden in translations (hero.*).
+ * Texts and photos come from src/lib/homeContent.ts and can be changed in the admin panel
+ * (Content → Homepage → 1. First screen). Standard photos live in /public/images/home-hero/.
+ * Static images are cached for a year, so a changed photo needs a NEW file name, not an
+ * overwrite — the admin upload takes care of that.
  */
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Locale } from '@/lib/i18n';
 import { useBooking } from '@/hooks/useBooking';
+import { homePhoto, homeSection } from '@/lib/homeContent';
 
 interface HeroProps {
   translations: any;
   locale: Locale;
 }
-
-const FALLBACK = {
-  en: {
-    badge: 'Restaurant-bar',
-    location: 'Cais do Sodré, Lisboa',
-    people: 'people,',
-    plates: 'plates,',
-    playlists: 'playlists.',
-    peopleLabel: 'Our story',
-    platesLabel: 'The menu',
-    playlistsLabel: 'Maída Sessions',
-    reserve: 'Reserve a table',
-    hoursLine: 'Wednesday to Sunday · from 18:00',
-    addressLine: 'Rua da Boavista 66, Lisboa',
-  },
-  pt: {
-    badge: 'Restaurante-bar',
-    location: 'Cais do Sodré, Lisboa',
-    people: 'pessoas,',
-    plates: 'pratos,',
-    playlists: 'playlists.',
-    peopleLabel: 'A nossa história',
-    platesLabel: 'O menu',
-    playlistsLabel: 'Maída Sessions',
-    reserve: 'Reservar mesa',
-    hoursLine: 'Quarta a domingo · a partir das 18:00',
-    addressLine: 'Rua da Boavista 66, Lisboa',
-  },
-} as const;
-
-type Key = keyof (typeof FALLBACK)['en'];
 
 // Same Google Maps link as the rest of the site (Visit, Contact, JSON-LD)
 const MAPS_URL = 'https://maps.app.goo.gl/mYPmDCBEvfEQq1yz8';
@@ -71,29 +42,34 @@ function Pin({ size = 12 }: { size?: number }) {
   );
 }
 
-const PHONE_PHOTOS = [
-  { src: '/images/home-hero/phone-people.webp', pos: '50% 60%', alt: { en: 'Guests outside Maída at night', pt: 'Clientes à porta da Maída à noite' } },
+// Photo slots (see src/lib/homeContent.ts; each can be changed in the admin panel).
+// `pos` is the framing of the STANDARD photo on that device; a photo chosen in the admin is centred.
+const PHONE_SLOTS = [
+  { slot: 'heroPhonePeople', pos: '50% 60%' },
   // plates and playlists use the same photos as the computer version (owner's choice)
-  { src: '/images/home-hero/computer-plates.webp', pos: '50% 50%', alt: { en: 'A table with mezze, cocktails and dishes to share', pt: 'Uma mesa com mezze, cocktails e pratos para partilhar' } },
-  { src: '/images/home-hero/computer-playlists.webp', pos: '42% 50%', alt: { en: 'A DJ mixing records during a Maída Session', pt: 'Um DJ a passar discos numa Maída Session' } },
+  { slot: 'heroPlates', pos: '50% 50%' },
+  { slot: 'heroPlaylists', pos: '42% 50%' },
 ];
 
 // index 0 is shown while nobody points at a word; 1-3 belong to people / plates / playlists
-const COMPUTER_PHOTOS = [
-  { src: '/images/home-hero/computer-candles.webp', pos: '50% 50%', alt: { en: 'Candle-lit tables at Maída in the evening', pt: 'Mesas à luz das velas na Maída ao fim do dia' } },
-  { src: '/images/home-hero/computer-people.webp', pos: '50% 50%', alt: { en: 'Guests outside Maída at night', pt: 'Clientes à porta da Maída à noite' } },
-  { src: '/images/home-hero/computer-plates.webp', pos: '50% 55%', alt: { en: 'A table with mezze, cocktails and dishes to share', pt: 'Uma mesa com mezze, cocktails e pratos para partilhar' } },
-  { src: '/images/home-hero/computer-playlists.webp', pos: '50% 30%', alt: { en: 'A DJ mixing records during a Maída Session', pt: 'Um DJ a passar discos numa Maída Session' } },
+const COMPUTER_SLOTS = [
+  { slot: 'heroOpening', pos: '50% 50%' },
+  { slot: 'heroPeople', pos: '50% 50%' },
+  { slot: 'heroPlates', pos: '50% 55%' },
+  { slot: 'heroPlaylists', pos: '50% 30%' },
 ];
 
 export default function Hero({ translations, locale }: HeroProps) {
-  const hero = translations?.hero || {};
   const nav = translations?.nav || {};
   const lang: 'en' | 'pt' = locale === 'pt' ? 'pt' : 'en';
-  const t = (key: Key): string => {
-    const v = hero[key];
-    return typeof v === 'string' && v.trim() ? v : FALLBACK[lang][key];
-  };
+  const t = homeSection(translations, lang, 'hero');
+  const resolve = (list: { slot: string; pos: string }[]) =>
+    list.map(({ slot, pos }) => {
+      const photo = homePhoto(translations, slot, lang);
+      return { src: photo.src, alt: photo.alt, pos: photo.isDefault ? pos : photo.pos };
+    });
+  const PHONE_PHOTOS = resolve(PHONE_SLOTS);
+  const COMPUTER_PHOTOS = resolve(COMPUTER_SLOTS);
   const bookTable: string = (typeof nav.bookTable === 'string' && nav.bookTable) || (lang === 'pt' ? 'Reservar mesa' : 'Book a table');
   const loading: string = (typeof nav.loading === 'string' && nav.loading) || (lang === 'pt' ? 'A abrir...' : 'Loading...');
 
@@ -142,7 +118,7 @@ export default function Hero({ translations, locale }: HeroProps) {
           <img
             key={p.src}
             src={p.src}
-            alt={k === phoneActive ? p.alt[lang] : ''}
+            alt={k === phoneActive ? p.alt : ''}
             aria-hidden={k === phoneActive ? undefined : true}
             loading={k === 0 ? 'eager' : 'lazy'}
             fetchPriority={k === 0 ? 'high' : undefined}
@@ -222,7 +198,7 @@ export default function Hero({ translations, locale }: HeroProps) {
           <img
             key={p.src}
             src={p.src}
-            alt={k === computerPhoto ? p.alt[lang] : ''}
+            alt={k === computerPhoto ? p.alt : ''}
             aria-hidden={k === computerPhoto ? undefined : true}
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"

@@ -164,6 +164,15 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
   const [showTop, setShowTop] = useState(false);
   const tone = GREEN_PAGES.has(activePage) ? 'green' : 'red';
 
+  // Links from other pages can open a given page of the menu: /menu/#drinks opens the
+  // cocktails page (used by "See the drinks" on the homepage), /menu/#page-<id> any other.
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    const target = hash === 'drinks' ? 'alcoholic' : hash.startsWith('page-') ? hash.slice(5) : '';
+    if (target && pages.some((p) => p.id === target)) setActivePage(target);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ---------- blocks ----------
   const subsOf = (categoryId: string) =>
     subRecords.filter((s) => s.categoryId === categoryId).sort((a, b) => a.sortOrder - b.sortOrder);
