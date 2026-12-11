@@ -78,17 +78,6 @@ export default function Story({ translations, locale }: StoryProps) {
             >
               {t('cta', 'Read Our Story')} →
             </Link>
-
-            {/* "people" on the first screen leads here, so groups and events live with the story */}
-            <p className="mt-6 text-warm-white/90 text-base">
-              {t('groupsLead', locale === 'pt' ? 'Vem em grupo?' : 'Bringing your people?')}{' '}
-              <Link
-                href={`/${locale}/reserve/#groups`}
-                className="text-warm-white border-b border-warm-white/50 hover:border-warm-white pb-1 transition-colors whitespace-nowrap"
-              >
-                {t('groupsCta', locale === 'pt' ? 'Grupos e eventos' : 'Groups and events')} →
-              </Link>
-            </p>
           </div>
         </motion.div>
         

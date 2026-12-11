@@ -4,6 +4,7 @@ import FindUsMap from '@/components/sections/FindUsMap';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Locale } from '@/lib/i18n';
+import Link from 'next/link';
 import { track } from '@/lib/analytics';
 
 interface VisitProps {
@@ -83,6 +84,17 @@ export default function Visit({ translations, locale }: VisitProps) {
             >
               {t('directions', 'Directions')} →
             </button>
+
+            {/* Groups and events: moved here from the "From our roots" section (removed Dec 2026) */}
+            <p className="mt-6 text-charcoal/80 text-base">
+              {t('groupsLead', locale === 'pt' ? 'Vem em grupo?' : 'Bringing your people?')}{' '}
+              <Link
+                href={`/${locale}/reserve/#groups`}
+                className="text-charcoal border-b border-charcoal/50 hover:border-charcoal pb-1 transition-colors whitespace-nowrap"
+              >
+                {t('groupsCta', locale === 'pt' ? 'Grupos e eventos' : 'Groups and events')} →
+              </Link>
+            </p>
           </div>
         </motion.div>
         
