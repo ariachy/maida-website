@@ -181,6 +181,27 @@ export default function HomepageEditorPage() {
     );
   }
 
+  // The saved content could not be read (seen on 11 Dec 2026: a new build was uploaded and
+  // the app was not restarted). Show that plainly instead of an editor with empty fields.
+  if (!enData || !ptData) {
+    return (
+      <div className="max-w-xl mx-auto mt-16 bg-white border border-red-200 rounded-lg p-6 text-[#2C2C2C]">
+        <h1 className="text-2xl font-serif mb-3">The homepage content could not be loaded</h1>
+        <p className="text-[#6B6B6B] mb-3">
+          Nothing is lost and nothing can be saved from this screen. This usually happens right
+          after a new version of the site was uploaded: restart the app in cPanel (Setup Node.js
+          App, Restart), wait a minute, then reload this page.
+        </p>
+        <button
+          onClick={() => window.location.reload()}
+          className="px-4 py-2.5 bg-[#2C2C2C] text-white rounded-md"
+        >
+          Reload
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* Toast Notification */}

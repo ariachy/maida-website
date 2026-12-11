@@ -284,7 +284,7 @@ export default function PrivacyClient({ translations, locale }: PrivacyClientPro
   return (
     <div className="bg-cream min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-32 md:py-40 px-6 bg-charcoal text-white overflow-hidden">
+      <section className="relative py-32 md:pt-48 md:pb-40 px-6 bg-charcoal text-white overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-terracotta blur-[150px]" />

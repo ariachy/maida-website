@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
-import { Locale } from '@/lib/i18n';
+import { Locale, addLocaleToPathname, removeLocaleFromPathname } from '@/lib/i18n';
 import { useBooking } from '@/hooks/useBooking';
 
 interface NavbarProps {
@@ -18,9 +18,7 @@ interface NavbarProps {
 export default function Navbar({ translations, locale }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDiscoverOpen, setIsDiscoverOpen] = useState(false);
   const [isMobileDiscoverOpen, setIsMobileDiscoverOpen] = useState(false);
-  const discoverRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
   
   const nav = translations?.nav || {};
@@ -56,21 +54,9 @@ export default function Navbar({ translations, locale }: NavbarProps) {
   }, []);
   
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (discoverRef.current && !discoverRef.current.contains(e.target as Node)) {
-        setIsDiscoverOpen(false);
-      }
-    };
-    
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-  
-  useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsMobileMenuOpen(false);
-        setIsDiscoverOpen(false);
       }
     };
     
@@ -113,16 +99,19 @@ export default function Navbar({ translations, locale }: NavbarProps) {
   
   const isDiscoverActive = discoverLinks.some(link => isActiveLink(link.segment));
 
-  // Homepage on computers: the bar of the "people, plates, playlists" design (links left,
-  // cream logo centred, language and Reserve right). It is see-through over the first
-  // screen and keeps exactly the same layout and height when the visitor scrolls; only
-  // the colours change: cream bar, dark green text and the terracotta logo, like the bar
-  // on the other pages (owner, 11 Dec 2026: same layout when scrolling, not dark green).
-  // Phones, and every other page, keep the usual cream bar.
+  // Computers, every page: the bar of the "people, plates, playlists" design (links left,
+  // logo centred, language and Reserve right), always the same layout and height. On the
+  // homepage it is see-through with cream text over the first screen and turns cream with
+  // dark text once the visitor scrolls; on every other page it is cream from the start
+  // (owner, 11 Dec 2026: same bar on all pages, not dark green, logo a bit bigger).
+  // Phones keep the compact bar with the menu button. FAQ and Join us are in the footer.
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const overHero = isHome && !isScrolled;
-  const heroLinks = navLinks.filter((l) => l.segment !== '');
-  
+  const barLinks = navLinks.filter((l) => l.segment !== '');
+  // The other language opens the same page, not the homepage.
+  const localePath = (target: Locale) =>
+    addLocaleToPathname(removeLocaleFromPathname(pathname), target);
+
   // Button text from translations
   const bookTableText = t('bookTable', 'Book a table');
   const loadingText = t('loading', 'Loading...');
@@ -133,166 +122,89 @@ export default function Navbar({ translations, locale }: NavbarProps) {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-warm-white/95 backdrop-blur-xl py-3 md:py-4 ${
           isScrolled ? 'shadow-sm' : ''
-        } ${isHome && overHero ? 'md:bg-transparent md:backdrop-blur-none' : ''}`}
+        } ${overHero ? 'md:bg-transparent md:backdrop-blur-none' : ''}`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Computer, homepage: the same bar at the top and when scrolled */}
-        {isHome && (
-          <div className={`hidden md:grid grid-cols-3 items-center h-[112px] px-14 text-[12px] tracking-[0.22em] uppercase transition-colors duration-500 ${overHero ? 'text-warm-white' : 'text-charcoal'}`} style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}>
-            <ul className="flex items-center gap-9">
-              {heroLinks.map((link) => (
+        {/* Computer: the same bar on every page, at the top and when scrolled */}
+        <div
+          className={`hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-x-6 h-[112px] px-6 lg:px-10 xl:px-14 text-[11px] lg:text-[12px] tracking-[0.14em] lg:tracking-[0.22em] uppercase transition-colors duration-500 ${overHero ? 'text-warm-white' : 'text-charcoal'}`}
+          style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}
+        >
+          <ul className="flex items-center gap-5 lg:gap-7 xl:gap-9">
+            {barLinks.map((link) => {
+              const isActive = isActiveLink(link.segment);
+              return (
                 <li key={link.href}>
-                  <Link href={link.href} className="relative group">
+                  <Link
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className="relative group whitespace-nowrap"
+                  >
                     {link.segment === 'maida-sessions' ? 'Sessions' : link.label}
-                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
+                    <span
+                      className={`absolute -bottom-1 left-0 h-px bg-current transition-all duration-300 ${
+                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
+                    />
                   </Link>
                 </li>
-              ))}
-            </ul>
-            <div className="flex justify-center">
-              <Link href={`/${locale}`} aria-label="Maída">
-                <Image src={overHero ? '/images/brand/logo-light.svg' : '/images/brand/logo.svg'} alt="maída" width={160} height={64} className="w-[118px] h-auto" priority />
-              </Link>
-            </div>
-            <div className="flex justify-end items-center gap-9">
-              <span className="flex items-center gap-2">
-                {(['en', 'pt'] as const).map((loc, i) => (
-                  <span key={loc} className="flex items-center gap-2">
-                    {i > 0 && <span className="opacity-50" aria-hidden>/</span>}
-                    <Link
-                      href={loc === locale ? `/${locale}/` : `/${loc}/`}
-                      hrefLang={loc}
-                      lang={loc}
-                      aria-current={loc === locale ? 'true' : undefined}
-                      className={loc === locale ? '' : 'opacity-70 hover:opacity-100'}
-                    >
-                      {loc.toUpperCase()}
-                    </Link>
-                  </span>
-                ))}
-              </span>
-              <button
-                onClick={() => openWidget('button', 'navbar_desktop')}
-                disabled={isOpening}
-                className="uppercase tracking-[0.22em] pb-1 border-b border-current disabled:opacity-70"
-              >
-                {isOpening ? loadingText : (locale === 'pt' ? 'Reservar' : 'Reserve')}
-              </button>
-            </div>
+              );
+            })}
+          </ul>
+          <div className="flex justify-center">
+            <Link href={`/${locale}`} aria-label="Maída">
+              <Image
+                src={overHero ? '/images/brand/logo-light.svg' : '/images/brand/logo.svg'}
+                alt="maída"
+                width={160}
+                height={73}
+                className="w-[124px] lg:w-[140px] h-auto"
+                priority
+              />
+            </Link>
           </div>
-        )}
+          <div className="flex justify-end items-center gap-5 lg:gap-7 xl:gap-9">
+            <span className="flex items-center gap-2">
+              {(['en', 'pt'] as const).map((loc, i) => (
+                <span key={loc} className="flex items-center gap-2">
+                  {i > 0 && <span className="opacity-50" aria-hidden>/</span>}
+                  <Link
+                    href={localePath(loc)}
+                    hrefLang={loc}
+                    lang={loc}
+                    aria-current={loc === locale ? 'true' : undefined}
+                    className={loc === locale ? '' : 'opacity-70 hover:opacity-100'}
+                  >
+                    {loc.toUpperCase()}
+                  </Link>
+                </span>
+              ))}
+            </span>
+            <button
+              onClick={() => openWidget('button', 'navbar_desktop')}
+              disabled={isOpening}
+              className="uppercase tracking-[0.14em] lg:tracking-[0.22em] pb-1 border-b border-current whitespace-nowrap disabled:opacity-70"
+            >
+              {isOpening ? loadingText : (locale === 'pt' ? 'Reservar' : 'Reserve')}
+            </button>
+          </div>
+        </div>
 
-        <div className={`max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between ${isHome ? 'md:hidden' : ''}`}>
-          {/* Logo */}
+        {/* Phone: logo, language and the menu button */}
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between md:hidden">
           <Link href={`/${locale}`} className="relative z-10">
             <Image
               src="/images/brand/logo.svg"
               alt="maída"
               width={160}
               height={64}
-              className="h-14 md:h-16 w-auto"
+              className="h-14 w-auto"
               priority
             />
           </Link>
-          
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8 lg:gap-12">
-            {navLinks.map((link) => {
-              const isActive = isActiveLink(link.segment);
-              
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`relative font-nav text-base lg:text-lg transition-colors duration-300 tracking-wide group ${
-                      isActive
-                        ? 'text-terracotta'
-                        : 'text-stone hover:text-terracotta'
-                    }`}
-                  >
-                    {link.label}
-                    <span 
-                      className={`absolute -bottom-1 left-0 h-px bg-terracotta transition-all duration-400 ease-out ${
-                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                      }`} 
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-            
-            {/* Discover Dropdown */}
-            <li 
-              ref={discoverRef}
-              className="relative"
-            >
-              <button
-                onClick={() => setIsDiscoverOpen(!isDiscoverOpen)}
-                className={`flex items-center gap-1 font-nav text-base lg:text-lg transition-colors duration-300 tracking-wide ${
-                  isDiscoverActive ? 'text-terracotta' : 'text-stone hover:text-terracotta'
-                }`}
-              >
-                {discoverText}
-                <ChevronDown 
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    isDiscoverOpen ? 'rotate-180' : ''
-                  }`} 
-                />
-              </button>
-              
-              <AnimatePresence>
-                {isDiscoverOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 pt-2"
-                  >
-                    <div className="bg-warm-white shadow-lg border border-sand/50 py-2 min-w-[180px]">
-                      {discoverLinks.map((link) => {
-                        const isActive = isActiveLink(link.segment);
-                        
-                        return (
-                          <div key={link.href}>
-                            {link.divider && (
-                              <div className="my-2 mx-4 border-t border-sand/60" />
-                            )}
-                            <Link
-                              href={link.href}
-                              onClick={() => setIsDiscoverOpen(false)}
-                              className={`block px-5 py-2.5 font-nav text-sm transition-colors ${
-                                isActive 
-                                  ? 'text-terracotta bg-sand/30' 
-                                  : 'text-stone hover:text-terracotta hover:bg-sand/20'
-                              }`}
-                            >
-                              {link.label}
-                            </Link>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </li>
-          </ul>
-          
-          <div className="hidden md:flex items-center gap-4">
-            <LanguageSwitcher locale={locale} />
-            {/* Desktop Reserve Button */}
-            <button
-              onClick={() => openWidget('button', 'navbar_desktop')}
-              disabled={isOpening}
-              className="btn btn-ghost text-sm py-2 px-5 font-nav disabled:opacity-70"
-            >
-              {isOpening ? loadingText : bookTableText}
-            </button>
-          </div>
-          
+
           <div className="flex md:hidden items-center gap-3">
             <LanguageSwitcher locale={locale} compact />
             <button
