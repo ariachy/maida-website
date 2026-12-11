@@ -113,9 +113,11 @@ export default function Navbar({ translations, locale }: NavbarProps) {
   
   const isDiscoverActive = discoverLinks.some(link => isActiveLink(link.segment));
 
-  // Homepage, top of the page, computer: the bar is transparent over the first screen,
-  // with the logo centred in cream (the "people, plates, playlists" design). As soon as
-  // the visitor scrolls, the usual cream bar with every link comes back.
+  // Homepage on computers: the bar of the "people, plates, playlists" design (links left,
+  // cream logo centred, language and Reserve right). It is see-through over the first
+  // screen and keeps exactly the same layout and height when the visitor scrolls, on a
+  // dark green background so the cream text stays readable (owner, 11 Dec 2026).
+  // Phones, and every other page, keep the usual cream bar.
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const overHero = isHome && !isScrolled;
   const heroLinks = navLinks.filter((l) => l.segment !== '');
@@ -130,13 +132,13 @@ export default function Navbar({ translations, locale }: NavbarProps) {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-warm-white/95 backdrop-blur-xl py-3 md:py-4 ${
           isScrolled ? 'shadow-sm' : ''
-        } ${overHero ? 'md:bg-transparent md:backdrop-blur-none md:py-0' : ''}`}
+        } ${isHome ? (overHero ? 'md:bg-transparent md:backdrop-blur-none' : 'md:bg-[rgba(4,51,53,0.94)]') : ''}`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Computer, homepage top: transparent bar over the first screen */}
-        {overHero && (
+        {/* Computer, homepage: the same bar at the top and when scrolled */}
+        {isHome && (
           <div className="hidden md:grid grid-cols-3 items-center h-[112px] px-14 text-warm-white text-[12px] tracking-[0.22em] uppercase" style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}>
             <ul className="flex items-center gap-9">
               {heroLinks.map((link) => (
@@ -181,7 +183,7 @@ export default function Navbar({ translations, locale }: NavbarProps) {
           </div>
         )}
 
-        <div className={`max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between ${overHero ? 'md:hidden' : ''}`}>
+        <div className={`max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between ${isHome ? 'md:hidden' : ''}`}>
           {/* Logo */}
           <Link href={`/${locale}`} className="relative z-10">
             <Image
