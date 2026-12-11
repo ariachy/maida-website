@@ -21,7 +21,12 @@ const IMAGE_SIZES = {
 // Define which images are used where (for usage tracking)
 const IMAGE_USAGE_MAP: Record<string, string[]> = {
   // Hero images
-  '/images/hero/maida-table.webp': ['Homepage Hero'],
+  '/images/hero/maida-table.webp': ['Old homepage hero (not used since Dec 2026)'],
+  '/images/home-hero/phone-people.webp': ['Homepage first screen - phone (people)'],
+  '/images/home-hero/computer-candles.webp': ['Homepage first screen - computer (opening photo)'],
+  '/images/home-hero/computer-people.webp': ['Homepage first screen - computer (people)'],
+  '/images/home-hero/computer-plates.webp': ['Homepage first screen - plates (computer and phone)'],
+  '/images/home-hero/computer-playlists.webp': ['Homepage first screen - playlists (computer and phone)'],
   '/images/hero/maida-bar.webp': ['Reserve Page', 'Contact Page Hero'],
   '/images/hero/facade-night.webp': ['Homepage Hero (alt)'],
   '/images/hero/maida-saj-setup.webp': ['Story Page Hero'],
