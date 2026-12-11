@@ -136,7 +136,7 @@ export default function ContactClient({ translations, locale }: ContactClientPro
         strategy="afterInteractive"
       />
 
-      <div className="min-h-screen bg-warm-white pt-32 md:pt-44 pb-20">
+      <div className="min-h-screen bg-warm-white pt-32 md:pt-36 pb-20">
         <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <motion.div

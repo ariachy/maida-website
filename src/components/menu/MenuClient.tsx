@@ -104,7 +104,7 @@ interface Block {
 }
 
 const NAVBAR_OFFSET = 72; // px, matches the sticky Navbar height on small screens
-const NAVBAR_OFFSET_MD = 144; // px, the bar from 768 px up (the jump bar sticks below it on tablets)
+const NAVBAR_OFFSET_MD = 112; // px, the bar from 768 px up (the jump bar sticks below it on tablets)
 
 // "10,5" / "14" - the printed menu's format; the footer says prices are in €.
 const formatPrice = (price: number) =>
@@ -463,7 +463,7 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
     <section
       key={block.key}
       id={sectionId(block)}
-      className={`scroll-mt-[136px] md:scroll-mt-[208px] lg:scroll-mt-0 border-t ${T.rule} pt-5 mt-2`}
+      className={`scroll-mt-[136px] md:scroll-mt-[176px] lg:scroll-mt-0 border-t ${T.rule} pt-5 mt-2`}
     >
       <h2 className={`font-menu font-black text-[22px] md:text-[26px] lg:text-[30px] tracking-[0.14em] uppercase leading-none mb-3 [text-wrap:balance] ${T.head}`}>
         {block.title}
@@ -516,7 +516,7 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
       <section
         key={block.key}
         id={sectionId(block)}
-        className={`scroll-mt-[136px] md:scroll-mt-[208px] lg:scroll-mt-0 border-t ${T.rule} pt-5 mt-2`}
+        className={`scroll-mt-[136px] md:scroll-mt-[176px] lg:scroll-mt-0 border-t ${T.rule} pt-5 mt-2`}
       >
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h2 className={`font-menu font-black text-[22px] md:text-[26px] lg:text-[30px] tracking-[0.14em] uppercase leading-none [text-wrap:balance] ${T.head}`}>
@@ -562,7 +562,7 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
     if (block.isStrip) return renderCouvertStrip(block);
     const frame = block.boxed ? `border-[1.5px] ${T.box} px-5 pt-4 pb-2` : '';
     return (
-      <section key={block.key} id={sectionId(block)} className={`scroll-mt-[136px] md:scroll-mt-[208px] lg:scroll-mt-0 mb-8 ${frame}`}>
+      <section key={block.key} id={sectionId(block)} className={`scroll-mt-[136px] md:scroll-mt-[176px] lg:scroll-mt-0 mb-8 ${frame}`}>
         {block.title && (
           <h2 className={`font-menu font-black text-[22px] md:text-[26px] lg:text-[30px] tracking-[0.14em] uppercase leading-none mb-2 [text-wrap:balance] ${T.head}`}>
             {block.title}
@@ -625,7 +625,7 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
 
   return (
     <div className={`min-h-screen bg-menu-paper font-menu ${T.ink}`}>
-      <div className="max-w-[1040px] mx-auto px-5 md:px-8 pt-24 md:pt-40 pb-16" ref={topRef}>
+      <div className="max-w-[1040px] mx-auto px-5 md:px-8 pt-24 md:pt-32 pb-16" ref={topRef}>
         {/* Header: title and tagline, the same on every page */}
         <div className="flex flex-col items-center gap-3 md:gap-4">
           <h1 className="font-menu font-black text-menu-red text-[30px] md:text-[38px] lg:text-[42px] tracking-[0.14em] uppercase leading-none [text-wrap:balance]">
@@ -662,7 +662,7 @@ export default function MenuClient({ translations, menuData, locale }: MenuClien
         {/* Jump bar - small screens only (below lg the two-column page no longer fits) */}
         <div
           ref={jumpRef}
-          className={`${readingOrder.length > 1 ? 'lg:hidden' : 'hidden'} sticky top-[72px] md:top-[144px] z-30 bg-menu-paper -mx-5 md:-mx-8 px-5 md:px-8 mt-5 border-b ${T.rule}`}
+          className={`${readingOrder.length > 1 ? 'lg:hidden' : 'hidden'} sticky top-[72px] md:top-[112px] z-30 bg-menu-paper -mx-5 md:-mx-8 px-5 md:px-8 mt-5 border-b ${T.rule}`}
         >
           <nav aria-label="Sections" className="relative">
             <div
