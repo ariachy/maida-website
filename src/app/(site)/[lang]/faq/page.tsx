@@ -169,7 +169,7 @@ export default async function FaqPage({
     <>
       <FAQPageJsonLd items={schemaItems} locale={locale as Locale} />
 
-      <section className="max-w-3xl mx-auto px-6 md:px-8 py-16 md:py-24">
+      <section className="max-w-3xl mx-auto px-6 md:px-8 pt-28 pb-16 md:pt-48 md:pb-24">
         <header className="mb-10 md:mb-14 text-center">
           <h1 className="font-display text-4xl md:text-5xl text-charcoal mb-3">
             {faq.heroTitle ||

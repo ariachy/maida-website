@@ -187,7 +187,7 @@ export default function ReserveClient({
   )}`;
 
   return (
-    <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-28 md:pt-36 pb-20">
+    <section className="min-h-screen flex flex-col items-center bg-warm-white px-4 pt-28 md:pt-48 pb-20">
       <div className="w-full max-w-sm text-center">
         {/* Photo: the bar interior (same as the Contact hero).
             Rendered straight away (no fade-in) so it never sits blank on a slow phone. */}
@@ -318,7 +318,7 @@ export default function ReserveClient({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.45 }}
-          className="mb-8 scroll-mt-28"
+          className="mb-8 scroll-mt-28 md:scroll-mt-40"
         >
           {showGroups ? (
             <div className="w-full bg-sand/40 rounded-lg px-4 py-4">

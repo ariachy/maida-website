@@ -18,7 +18,7 @@ import { Metadata } from 'next';
 import { Fraunces, DM_Sans, Jost } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@/styles/globals.css';
-import { locales, isValidLocale, type Locale } from '@/lib/i18n';
+import { isValidLocale, type Locale } from '@/lib/i18n';
 import { bcp47, generateAlternates } from '@/lib/seo';
 import { getServerTranslations } from '@/lib/translations';
 import {
@@ -62,8 +62,14 @@ const jost = Jost({
 // page contradicts itself, which is how <html lang="en"> ended up on every /pt page.
 const htmlLang = bcp47;
 
-export function generateStaticParams() {
-  return locales.map((locale) => ({ lang: locale }));
+// No page is made during the build. The build runs on the owner's PC, whose copy of
+// src/data is older than the server's (the admin panel saves on the server), so pages made
+// there went live with old texts and without the photos chosen in the admin until someone
+// pressed Publish or an hour had passed (11 Dec 2026). With an empty list each page is made
+// on the server at its first visit, from the server's own data, then kept and refreshed
+// exactly as before (hourly, and on every Publish). Other [lang] values still get the 404.
+export function generateStaticParams(): { lang: string }[] {
+  return [];
 }
 
 export async function generateMetadata({
