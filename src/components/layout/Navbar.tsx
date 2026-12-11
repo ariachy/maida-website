@@ -112,6 +112,13 @@ export default function Navbar({ translations, locale }: NavbarProps) {
   };
   
   const isDiscoverActive = discoverLinks.some(link => isActiveLink(link.segment));
+
+  // Homepage, top of the page, computer: the bar is transparent over the first screen,
+  // with the logo centred in cream (the "people, plates, playlists" design). As soon as
+  // the visitor scrolls, the usual cream bar with every link comes back.
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const overHero = isHome && !isScrolled;
+  const heroLinks = navLinks.filter((l) => l.segment !== '');
   
   // Button text from translations
   const bookTableText = t('bookTable', 'Book a table');
@@ -123,12 +130,58 @@ export default function Navbar({ translations, locale }: NavbarProps) {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-warm-white/95 backdrop-blur-xl py-3 md:py-4 ${
           isScrolled ? 'shadow-sm' : ''
-        }`}
+        } ${overHero ? 'md:bg-transparent md:backdrop-blur-none md:py-0' : ''}`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
+        {/* Computer, homepage top: transparent bar over the first screen */}
+        {overHero && (
+          <div className="hidden md:grid grid-cols-3 items-center h-[112px] px-14 text-warm-white text-[12px] tracking-[0.22em] uppercase" style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}>
+            <ul className="flex items-center gap-9">
+              {heroLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="relative group">
+                    {link.segment === 'maida-sessions' ? 'Sessions' : link.label}
+                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-warm-white transition-all duration-300 group-hover:w-full" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="flex justify-center">
+              <Link href={`/${locale}`} aria-label="Maída">
+                <Image src="/images/brand/logo-light.svg" alt="maída" width={160} height={64} className="w-[118px] h-auto" priority />
+              </Link>
+            </div>
+            <div className="flex justify-end items-center gap-9">
+              <span className="flex items-center gap-2">
+                {(['en', 'pt'] as const).map((loc, i) => (
+                  <span key={loc} className="flex items-center gap-2">
+                    {i > 0 && <span className="opacity-50" aria-hidden>/</span>}
+                    <Link
+                      href={loc === locale ? `/${locale}/` : `/${loc}/`}
+                      hrefLang={loc}
+                      lang={loc}
+                      aria-current={loc === locale ? 'true' : undefined}
+                      className={loc === locale ? '' : 'opacity-70 hover:opacity-100'}
+                    >
+                      {loc.toUpperCase()}
+                    </Link>
+                  </span>
+                ))}
+              </span>
+              <button
+                onClick={() => openWidget('button', 'navbar_desktop')}
+                disabled={isOpening}
+                className="uppercase tracking-[0.22em] pb-1 border-b border-warm-white/70 hover:border-warm-white disabled:opacity-70"
+              >
+                {isOpening ? loadingText : (locale === 'pt' ? 'Reservar' : 'Reserve')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className={`max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between ${overHero ? 'md:hidden' : ''}`}>
           {/* Logo */}
           <Link href={`/${locale}`} className="relative z-10">
             <Image
