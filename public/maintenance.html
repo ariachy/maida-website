@@ -326,30 +326,42 @@
   </div>
   
   <script>
-    // Auto-refresh every 10 seconds to check if site is back
-    let attempts = 0;
-    const maxAttempts = 30; // 5 minutes max
-    
-    function checkSite() {
-      attempts++;
-      
-      fetch('/', { method: 'HEAD', cache: 'no-store' })
-        .then(response => {
-          // If we get a real response (not this maintenance page), reload
-          if (response.ok) {
-            window.location.reload();
-          }
-        })
-        .catch(() => {
-          // Site still building, try again
-          if (attempts < maxAttempts) {
-            setTimeout(checkSite, 10000);
-          }
-        });
-    }
-    
-    // Start checking after 30 seconds (give build time to start)
-    setTimeout(checkSite, 30000);
+    // Leaves this page by itself as soon as the site is back.
+    //
+    // While the site is updating, the server answers every address with status 503
+    // (this page). Any other status means the real site is answering again, so we reload.
+    // Checks every 5 seconds for the first 5 minutes, then every 30 seconds, and never
+    // gives up. (Before Dec 2026 it checked once after 30 seconds and then stopped, so
+    // visitors stayed stuck here until they refreshed by hand.)
+    (function () {
+      var attempts = 0;
+      var timer = null;
+
+      function schedule() {
+        clearTimeout(timer);
+        timer = setTimeout(checkSite, attempts < 60 ? 5000 : 30000);
+      }
+
+      function checkSite() {
+        attempts++;
+        fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+          .then(function (response) {
+            if (response.status !== 503) {
+              window.location.reload();
+            } else {
+              schedule();
+            }
+          })
+          .catch(schedule);
+      }
+
+      // Check at once when the visitor comes back to this tab
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkSite();
+      });
+
+      schedule();
+    })();
   </script>
 </body>
 </html>
