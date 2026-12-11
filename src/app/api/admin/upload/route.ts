@@ -27,13 +27,18 @@ const IMAGE_USAGE_MAP: Record<string, string[]> = {
   '/images/home-hero/computer-people.webp': ['Homepage first screen - computer (people)'],
   '/images/home-hero/computer-plates.webp': ['Homepage first screen - plates (computer and phone)'],
   '/images/home-hero/computer-playlists.webp': ['Homepage first screen - playlists (computer and phone)'],
+  '/images/home/plates-feta.webp': ['Homepage - Plates (dish 1)'],
+  '/images/home/plates-shish-barak.webp': ['Homepage - Plates (dish 2)'],
+  '/images/home/plates-kebab.webp': ['Homepage - Plates (dish 3)'],
+  '/images/home/bar-pour.webp': ['Homepage - The bar'],
+  '/images/home/sessions-turntable.webp': ['Homepage - Maída Sessions'],
   '/images/hero/maida-bar.webp': ['Reserve Page', 'Contact Page Hero'],
   '/images/hero/facade-night.webp': ['Homepage Hero (alt)'],
   '/images/hero/maida-saj-setup.webp': ['Story Page Hero'],
   '/images/hero/maida-sign.webp': ['Story Page'],
 
   // Food images
-  '/images/food/halloumi.webp': ['Menu - To Start', 'Homepage Menu Highlights'],
+  '/images/food/halloumi.webp': ['Menu - To Start'],
   '/images/food/hummus.webp': ['Menu - To Start'],
   '/images/food/muhamara.webp': ['Menu - To Start'],
   '/images/food/tabbouleh.webp': ['Menu - To Start'],
@@ -46,13 +51,13 @@ const IMAGE_USAGE_MAP: Record<string, string[]> = {
 
   // Drinks images
   '/images/drinks/zhourat-tea.webp': ['Menu - Hot Drinks'],
-  '/images/drinks/coffee-cortado.webp': ['Homepage Menu Highlights'],
+  '/images/drinks/coffee-cortado.webp': [],
   '/images/drinks/manhattan.webp': ['Menu - Cocktails'],
   '/images/drinks/bartender.webp': ['Maída Sessions Page'],
 
   // Atmosphere images
   '/images/atmosphere/dj.webp': ['Maída Sessions Page'],
-  '/images/atmosphere/gathering-table.webp': ['Homepage Story Section'],
+  '/images/atmosphere/gathering-table.webp': ['Not used on the homepage since Dec 2026'],
   '/images/atmosphere/private-event.webp': ['Maída Sessions - Private Events'],
 
   // About images

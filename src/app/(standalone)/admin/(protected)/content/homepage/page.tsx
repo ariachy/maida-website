@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import LanguageTabs from '@/components/admin/LanguageTabs';
 import ContentField from '@/components/admin/ContentField';
 import RebuildModal from '@/components/admin/RebuildModal';
+import HomePhotoField from '@/components/admin/HomePhotoField';
+import { HOME_ADMIN_SECTIONS, HOME_DEFAULTS, HOME_PHOTOS, homePhoto } from '@/lib/homeContent';
 
 interface LocaleData {
   [key: string]: any;
@@ -20,14 +22,9 @@ export default function HomepageEditorPage() {
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [showRebuildModal, setShowRebuildModal] = useState(false);
 
-  // Sections for navigation
-  const sections = [
-    { id: 'hero', label: 'Hero Section', description: 'Main banner and tagline' },
-    { id: 'homeStory', label: 'Story Preview', description: 'About section preview' },
-    { id: 'homeMenu', label: 'Menu Preview', description: 'Featured dishes section' },
-    { id: 'homeVisit', label: 'Visit Section', description: 'Location and hours' },
-    { id: 'cta', label: 'Call to Action', description: 'Bottom reservation banner' },
-  ];
+  // The sections of the homepage, top to bottom. Texts, standard versions and photos
+  // are all described in src/lib/homeContent.ts — add a field there and it appears here.
+  const sections = HOME_ADMIN_SECTIONS;
 
   // Load data on mount
   useEffect(() => {
@@ -149,6 +146,33 @@ export default function HomepageEditorPage() {
     return typeof current === 'string' ? current : '';
   }, [activeLanguage, enData, ptData]);
 
+  // What the editor shows for a homepage text: the saved text, or the standard one.
+  // touched = the field was edited in this session (so an emptied field stays empty while typing).
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const fieldValue = (section: string, key: string): string => {
+    const saved = getValue([section, key]);
+    if (saved || touched[`${activeLanguage}.${section}.${key}`]) return saved;
+    return HOME_DEFAULTS[activeLanguage]?.[section]?.[key] ?? '';
+  };
+  const editField = (section: string, key: string, value: string) => {
+    setTouched((prev) => ({ ...prev, [`${activeLanguage}.${section}.${key}`]: true }));
+    updateField([section, key], value);
+  };
+
+  // Photos are the same in both languages, so a change is written to both files.
+  const setPhoto = (slot: string, path: string) => {
+    for (const setData of [setEnData, setPtData]) {
+      setData((prev) => {
+        if (!prev) return prev;
+        const next = JSON.parse(JSON.stringify(prev));
+        if (!next.homePhotos) next.homePhotos = {};
+        next.homePhotos[slot] = path;
+        return next;
+      });
+    }
+    setHasUnsavedChanges(true);
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -180,7 +204,7 @@ export default function HomepageEditorPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-serif text-[#2C2C2C]">Homepage Editor</h1>
-          <p className="text-[#6B6B6B] mt-1">Edit text that appears on the homepage</p>
+          <p className="text-[#6B6B6B] mt-1">Edit the texts and photos of the homepage, section by section</p>
         </div>
         <div className="flex items-center gap-3">
           <a
@@ -255,327 +279,59 @@ export default function HomepageEditorPage() {
           <LanguageTabs activeLanguage={activeLanguage} onLanguageChange={(lang) => setActiveLanguage(lang as 'en' | 'pt')} />
 
           <div className="p-6">
-            {/* HERO SECTION */}
-            {activeSection === 'hero' && (
-              <>
-                <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
-                  <h2 className="text-lg font-medium text-[#2C2C2C]">Hero Section</h2>
-                  <p className="text-sm text-[#6B6B6B] mt-1">The main banner at the top of the homepage with your tagline</p>
+            {sections
+              .filter((section) => section.id === activeSection)
+              .map((section) => (
+                <div key={section.id}>
+                  <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
+                    <h2 className="text-lg font-medium text-[#2C2C2C]">{section.label}</h2>
+                    <p className="text-sm text-[#6B6B6B] mt-1">{section.intro}</p>
+                  </div>
+
+                  {section.fields.map((field) => (
+                    <ContentField
+                      key={`${activeLanguage}.${field.section}.${field.key}`}
+                      label={field.label}
+                      description={field.description}
+                      value={fieldValue(field.section, field.key)}
+                      onChange={(val) => editField(field.section, field.key, val)}
+                      multiline={field.multiline}
+                    />
+                  ))}
+
+                  {section.photos.length > 0 && (
+                    <>
+                      <div className="mt-8 mb-4 pt-4 border-t border-[#E5E5E5]">
+                        <h3 className="text-sm font-medium text-[#2C2C2C]">Photos</h3>
+                        <p className="text-xs text-[#9CA3AF] mt-1">
+                          Photos are the same in English and Portuguese. A new photo goes live when you press Save &amp; Publish.
+                        </p>
+                      </div>
+                      {section.photos.map((slot) => {
+                        const photo = homePhoto(enData, slot);
+                        return (
+                          <HomePhotoField
+                            key={slot}
+                            slot={slot}
+                            label={HOME_PHOTOS[slot].label}
+                            hint={HOME_PHOTOS[slot].hint}
+                            current={photo.src}
+                            isCustom={!photo.isDefault}
+                            onChange={(path) => setPhoto(slot, path)}
+                          />
+                        );
+                      })}
+                    </>
+                  )}
+
+                  <div className="mt-6 p-4 bg-[#F9F9F9] rounded-lg">
+                    <p className="text-sm text-[#6B6B6B]">
+                      <strong>Note:</strong> each field shows the text that is on the page now. If you empty a field and save,
+                      the standard text comes back. Remember to check the other language tab too.
+                    </p>
+                  </div>
                 </div>
-
-                <ContentField
-                  label="Badge Text"
-                  description="Small label above the main title (e.g., 'Restaurant-bar')"
-                  value={getValue(['hero', 'badge'])}
-                  onChange={(val) => updateField(['hero', 'badge'], val)}
-                />
-                <ContentField
-                  label="Location"
-                  description="Location shown below the badge (e.g., 'Cais do Sodré, Lisboa')"
-                  value={getValue(['hero', 'location'])}
-                  onChange={(val) => updateField(['hero', 'location'], val)}
-                />
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Main Title - Line 1"
-                    description="First line of the big headline"
-                    value={getValue(['hero', 'title1'])}
-                    onChange={(val) => updateField(['hero', 'title1'], val)}
-                    placeholder="Mediterranean Flavours."
-                    required
-                  />
-                  <ContentField
-                    label="Main Title - Line 2"
-                    description="Second line of the big headline"
-                    value={getValue(['hero', 'title2'])}
-                    onChange={(val) => updateField(['hero', 'title2'], val)}
-                    placeholder="Lebanese Soul."
-                    required
-                  />
-                </div>
-
-                <ContentField
-                  label="Subtitle"
-                  description="Descriptive text below the main title"
-                  value={getValue(['hero', 'subtitle'])}
-                  onChange={(val) => updateField(['hero', 'subtitle'], val)}
-                  multiline
-                  required
-                />
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Primary Button Text"
-                    description="Main call-to-action button"
-                    value={getValue(['hero', 'cta'])}
-                    onChange={(val) => updateField(['hero', 'cta'], val)}
-                    placeholder="Reserve a Table"
-                  />
-                  <ContentField
-                    label="Secondary Button Text"
-                    description="Link to menu page"
-                    value={getValue(['hero', 'viewMenu'])}
-                    onChange={(val) => updateField(['hero', 'viewMenu'], val)}
-                    placeholder="View Menu"
-                  />
-                </div>
-              </>
-            )}
-
-            {/* HOME STORY SECTION */}
-            {activeSection === 'homeStory' && (
-              <>
-                <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
-                  <h2 className="text-lg font-medium text-[#2C2C2C]">Story Preview Section</h2>
-                  <p className="text-sm text-[#6B6B6B] mt-1">Brief introduction to your story that appears on the homepage</p>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  <ContentField
-                    label="Headline Word 1"
-                    description="First word in stacked headline"
-                    value={getValue(['homeStory', 'headline1'])}
-                    onChange={(val) => updateField(['homeStory', 'headline1'], val)}
-                    placeholder="FROM"
-                  />
-                  <ContentField
-                    label="Headline Word 2"
-                    description="Second word"
-                    value={getValue(['homeStory', 'headline2'])}
-                    onChange={(val) => updateField(['homeStory', 'headline2'], val)}
-                    placeholder="OUR"
-                  />
-                  <ContentField
-                    label="Headline Word 3"
-                    description="Third word"
-                    value={getValue(['homeStory', 'headline3'])}
-                    onChange={(val) => updateField(['homeStory', 'headline3'], val)}
-                    placeholder="ROOTS"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Title (regular part)"
-                    description="Normal text part of title"
-                    value={getValue(['homeStory', 'title'])}
-                    onChange={(val) => updateField(['homeStory', 'title'], val)}
-                    placeholder="Where every meal is"
-                  />
-                  <ContentField
-                    label="Title (highlighted part)"
-                    description="Emphasized part shown in accent color"
-                    value={getValue(['homeStory', 'titleHighlight'])}
-                    onChange={(val) => updateField(['homeStory', 'titleHighlight'], val)}
-                    placeholder="an invitation"
-                  />
-                </div>
-
-                <ContentField
-                  label="Story Text"
-                  description="Main paragraph explaining your concept"
-                  value={getValue(['homeStory', 'text'])}
-                  onChange={(val) => updateField(['homeStory', 'text'], val)}
-                  multiline
-                  required
-                />
-                <ContentField
-                  label="Button Text"
-                  description="Link to full story page"
-                  value={getValue(['homeStory', 'cta'])}
-                  onChange={(val) => updateField(['homeStory', 'cta'], val)}
-                  placeholder="Read Our Story"
-                />
-              </>
-            )}
-
-            {/* HOME MENU SECTION */}
-            {activeSection === 'homeMenu' && (
-              <>
-                <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
-                  <h2 className="text-lg font-medium text-[#2C2C2C]">Menu Preview Section</h2>
-                  <p className="text-sm text-[#6B6B6B] mt-1">Section showcasing featured dishes and drinks</p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Section Title - Line 1"
-                    description="First line of section heading"
-                    value={getValue(['homeMenu', 'title1'])}
-                    onChange={(val) => updateField(['homeMenu', 'title1'], val)}
-                    placeholder="A TASTE"
-                  />
-                  <ContentField
-                    label="Section Title - Line 2"
-                    description="Second line of section heading"
-                    value={getValue(['homeMenu', 'title2'])}
-                    onChange={(val) => updateField(['homeMenu', 'title2'], val)}
-                    placeholder="OF MAÍDA"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Kitchen Tab Label"
-                    description="Label for food items tab"
-                    value={getValue(['homeMenu', 'fromKitchen'])}
-                    onChange={(val) => updateField(['homeMenu', 'fromKitchen'], val)}
-                    placeholder="From our kitchen"
-                  />
-                  <ContentField
-                    label="Bar Tab Label"
-                    description="Label for drinks tab"
-                    value={getValue(['homeMenu', 'fromBar'])}
-                    onChange={(val) => updateField(['homeMenu', 'fromBar'], val)}
-                    placeholder="From our bar"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Menu Button Text"
-                    description="Link to full menu page"
-                    value={getValue(['homeMenu', 'fullMenu'])}
-                    onChange={(val) => updateField(['homeMenu', 'fullMenu'], val)}
-                    placeholder="Full Menu"
-                  />
-                  <ContentField
-                    label="Image Placeholder Text"
-                    description="Shown when dish image is missing"
-                    value={getValue(['homeMenu', 'imageComingSoon'])}
-                    onChange={(val) => updateField(['homeMenu', 'imageComingSoon'], val)}
-                    placeholder="Image coming soon"
-                  />
-                </div>
-
-                <div className="mt-6 p-4 bg-[#F9F9F9] rounded-lg">
-                  <p className="text-sm text-[#6B6B6B]">
-                    <strong>Note:</strong> Featured dishes and drinks are configured separately in the Menu Editor.
-                    This section only controls the labels and headings.
-                  </p>
-                </div>
-              </>
-            )}
-
-            {/* HOME VISIT SECTION */}
-            {activeSection === 'homeVisit' && (
-              <>
-                <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
-                  <h2 className="text-lg font-medium text-[#2C2C2C]">Visit Section</h2>
-                  <p className="text-sm text-[#6B6B6B] mt-1">Location, hours, and directions information</p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <ContentField
-                    label="Section Title - Word 1"
-                    description="First word of heading"
-                    value={getValue(['homeVisit', 'headline1'])}
-                    onChange={(val) => updateField(['homeVisit', 'headline1'], val)}
-                    placeholder="FIND"
-                  />
-                  <ContentField
-                    label="Section Title - Word 2"
-                    description="Second word of heading"
-                    value={getValue(['homeVisit', 'headline2'])}
-                    onChange={(val) => updateField(['homeVisit', 'headline2'], val)}
-                    placeholder="US"
-                  />
-                </div>
-
-                <div className="mt-6 mb-4">
-                  <h3 className="text-sm font-medium text-[#2C2C2C] mb-3">Opening Hours</h3>
-                </div>
-
-                <ContentField
-                  label="Mon/Wed/Thu/Sun Hours"
-                  description="Opening hours for these days"
-                  value={getValue(['homeVisit', 'hours', 'monWedThuSun'])}
-                  onChange={(val) => updateField(['homeVisit', 'hours', 'monWedThuSun'], val)}
-                  placeholder="Mon, Wed, Thu, Sun: 12:30 – 23:00"
-                />
-                <ContentField
-                  label="Friday Hours"
-                  description="Opening hours for Friday"
-                  value={getValue(['homeVisit', 'hours', 'friday'])}
-                  onChange={(val) => updateField(['homeVisit', 'hours', 'friday'], val)}
-                  placeholder="Friday: 12:30 – 01:00"
-                />
-                <ContentField
-                  label="Saturday Hours"
-                  description="Opening hours for Saturday"
-                  value={getValue(['homeVisit', 'hours', 'saturday'])}
-                  onChange={(val) => updateField(['homeVisit', 'hours', 'saturday'], val)}
-                  placeholder="Saturday: 12:30 – 01:00"
-                />
-                <ContentField
-                  label="Closed Days"
-                  description="Days the restaurant is closed"
-                  value={getValue(['homeVisit', 'hours', 'closed'])}
-                  onChange={(val) => updateField(['homeVisit', 'hours', 'closed'], val)}
-                  placeholder="Monday & Tuesday: Closed"
-                />
-
-                <div className="mt-6 mb-4">
-                  <h3 className="text-sm font-medium text-[#2C2C2C] mb-3">Address & Contact</h3>
-                </div>
-
-                <ContentField
-                  label="Street Address"
-                  description="Restaurant street address"
-                  value={getValue(['homeVisit', 'address', 'street'])}
-                  onChange={(val) => updateField(['homeVisit', 'address', 'street'], val)}
-                  placeholder="Rua da Boavista 66"
-                />
-                <ContentField
-                  label="Postal Code & City"
-                  description="Postal code and city"
-                  value={getValue(['homeVisit', 'address', 'postal'])}
-                  onChange={(val) => updateField(['homeVisit', 'address', 'postal'], val)}
-                  placeholder="1200-068 Lisboa"
-                />
-                <ContentField
-                  label="Directions Button Text"
-                  description="Text for the directions link"
-                  value={getValue(['homeVisit', 'directions'])}
-                  onChange={(val) => updateField(['homeVisit', 'directions'], val)}
-                  placeholder="Directions"
-                />
-              </>
-            )}
-
-            {/* CTA SECTION */}
-            {activeSection === 'cta' && (
-              <>
-                <div className="mb-6 pb-4 border-b border-[#E5E5E5]">
-                  <h2 className="text-lg font-medium text-[#2C2C2C]">Call to Action Section</h2>
-                  <p className="text-sm text-[#6B6B6B] mt-1">Bottom banner encouraging reservations</p>
-                </div>
-
-                <ContentField
-                  label="CTA Title"
-                  description="Main heading for the call-to-action"
-                  value={getValue(['homeCta', 'title'])}
-                  onChange={(val) => updateField(['homeCta', 'title'], val)}
-                  placeholder="Your table is waiting"
-                  required
-                />
-                <ContentField
-                  label="CTA Subtitle"
-                  description="Hashtag or tagline below the title"
-                  value={getValue(['homeCta', 'subtitle'])}
-                  onChange={(val) => updateField(['homeCta', 'subtitle'], val)}
-                  placeholder="#MeetMeAtMaída"
-                />
-                <ContentField
-                  label="Button Text"
-                  description="Reservation button text"
-                  value={getValue(['homeCta', 'button'])}
-                  onChange={(val) => updateField(['homeCta', 'button'], val)}
-                  placeholder="Reserve a Table"
-                />
-              </>
-            )}
+              ))}
           </div>
         </div>
       </div>
