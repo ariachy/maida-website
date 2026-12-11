@@ -6,6 +6,7 @@
  * Phone (below md): the three words take turns every 4 s, each with its own photo.
  *   The active word shows its link ("Our story →" etc.). Tapping an inactive word
  *   picks it (and stops the turns); tapping the active word, or its link, opens the page.
+ *   No arrow buttons beside the words (owner's decision, Dec 2026).
  *   One full-width "Book a table" button at the bottom.
  * Computer (md and up): full-screen photos change slowly (candle-lit room first),
  *   pointing at a word brings in its photo and draws its line; clicking opens the page.
@@ -172,27 +173,19 @@ export default function Hero({ translations, locale }: HeroProps) {
               <div key={w.href}>
                 <Link
                   href={w.href}
-                  onTouchStart={() => { setPhoneActive(k); setPhoneAuto(false); }}
+                  onClick={(e) => {
+                    // first tap on a word that is not showing picks it; the next tap opens its page
+                    if (!on) {
+                      e.preventDefault();
+                      setPhoneActive(k);
+                      setPhoneAuto(false);
+                    }
+                  }}
                   aria-label={`${w.word.replace(/[,.]$/, '')}: ${w.label}`}
-                  className="flex items-center justify-between gap-3"
+                  className={`block text-[clamp(44px,14.6vw,64px)] leading-[1.02] tracking-[-0.015em] transition-colors duration-700 ${k === 2 ? 'italic' : ''}`}
+                  style={{ color: on ? (k === 2 ? '#f79c77' : '#FEFCF9') : 'rgba(254, 252, 249, 0.45)' }}
                 >
-                  <span
-                    className={`block text-[clamp(44px,14.6vw,64px)] leading-[1.02] tracking-[-0.015em] transition-colors duration-700 ${k === 2 ? 'italic' : ''}`}
-                    style={{ color: on ? (k === 2 ? '#f79c77' : '#FEFCF9') : 'rgba(254, 252, 249, 0.62)' }}
-                  >
-                    {w.word}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="flex-none w-11 h-11 rounded-full flex items-center justify-center border transition-colors duration-500"
-                    style={{
-                      borderColor: on ? '#f79c77' : 'rgba(254, 252, 249, 0.55)',
-                      background: on ? '#f79c77' : 'transparent',
-                      color: on ? '#043335' : '#FEFCF9',
-                    }}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </span>
+                  {w.word}
                 </Link>
                 <div
                   className="overflow-hidden transition-all duration-500"
@@ -200,8 +193,7 @@ export default function Hero({ translations, locale }: HeroProps) {
                 >
                   <Link
                     href={w.href}
-                    tabIndex={-1}
-                    aria-hidden
+                    tabIndex={on ? 0 : -1}
                     className="inline-block font-nav text-[12px] tracking-[0.14em] uppercase text-warm-white border-b border-[#f79c77] pb-[3px]"
                   >
                     {w.label} →
