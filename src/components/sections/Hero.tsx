@@ -229,7 +229,7 @@ export default function Hero({ translations, locale }: HeroProps) {
                   href={w.href}
                   onMouseEnter={() => setHover(k)}
                   onFocus={() => setHover(k)}
-                  className="flex flex-col items-center no-underline"
+                  className="group flex flex-col items-center no-underline"
                 >
                   <span
                     className={`text-[clamp(52px,5.3vw,76px)] leading-[1.05] tracking-[-0.01em] ${k === 2 ? 'italic text-[#f7b394]' : ''}`}
@@ -242,8 +242,16 @@ export default function Hero({ translations, locale }: HeroProps) {
                     style={{ width: on ? '100%' : 28, opacity: on ? 0.9 : 0.45, transition: 'width .7s ease, opacity .7s' }}
                     aria-hidden
                   />
-                  <span className="mt-3 text-[12px] tracking-[0.26em] uppercase" style={{ opacity: on ? 1 : 0.8, transition: 'opacity .7s' }}>
-                    {w.label} →
+                  {/* The arrow shows only while the mouse (or keyboard focus) is on the word
+                      (owner, 11 Dec 2026). It sits outside the text flow so the label stays centred. */}
+                  <span className="relative mt-3 text-[12px] tracking-[0.26em] uppercase" style={{ opacity: on ? 1 : 0.8, transition: 'opacity .7s' }}>
+                    {w.label}
+                    <span
+                      className="absolute left-full top-0 pl-1.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
+                      aria-hidden
+                    >
+                      →
+                    </span>
                   </span>
                 </Link>
               );
