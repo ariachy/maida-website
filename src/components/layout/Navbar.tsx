@@ -115,8 +115,9 @@ export default function Navbar({ translations, locale }: NavbarProps) {
 
   // Homepage on computers: the bar of the "people, plates, playlists" design (links left,
   // cream logo centred, language and Reserve right). It is see-through over the first
-  // screen and keeps exactly the same layout and height when the visitor scrolls, on a
-  // dark green background so the cream text stays readable (owner, 11 Dec 2026).
+  // screen and keeps exactly the same layout and height when the visitor scrolls; only
+  // the colours change: cream bar, dark green text and the terracotta logo, like the bar
+  // on the other pages (owner, 11 Dec 2026: same layout when scrolling, not dark green).
   // Phones, and every other page, keep the usual cream bar.
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const overHero = isHome && !isScrolled;
@@ -132,27 +133,27 @@ export default function Navbar({ translations, locale }: NavbarProps) {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-warm-white/95 backdrop-blur-xl py-3 md:py-4 ${
           isScrolled ? 'shadow-sm' : ''
-        } ${isHome ? (overHero ? 'md:bg-transparent md:backdrop-blur-none' : 'md:bg-[rgba(4,51,53,0.94)]') : ''}`}
+        } ${isHome && overHero ? 'md:bg-transparent md:backdrop-blur-none' : ''}`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* Computer, homepage: the same bar at the top and when scrolled */}
         {isHome && (
-          <div className="hidden md:grid grid-cols-3 items-center h-[112px] px-14 text-warm-white text-[12px] tracking-[0.22em] uppercase" style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}>
+          <div className={`hidden md:grid grid-cols-3 items-center h-[112px] px-14 text-[12px] tracking-[0.22em] uppercase transition-colors duration-500 ${overHero ? 'text-warm-white' : 'text-charcoal'}`} style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}>
             <ul className="flex items-center gap-9">
               {heroLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="relative group">
                     {link.segment === 'maida-sessions' ? 'Sessions' : link.label}
-                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-warm-white transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="flex justify-center">
               <Link href={`/${locale}`} aria-label="Maída">
-                <Image src="/images/brand/logo-light.svg" alt="maída" width={160} height={64} className="w-[118px] h-auto" priority />
+                <Image src={overHero ? '/images/brand/logo-light.svg' : '/images/brand/logo.svg'} alt="maída" width={160} height={64} className="w-[118px] h-auto" priority />
               </Link>
             </div>
             <div className="flex justify-end items-center gap-9">
@@ -175,7 +176,7 @@ export default function Navbar({ translations, locale }: NavbarProps) {
               <button
                 onClick={() => openWidget('button', 'navbar_desktop')}
                 disabled={isOpening}
-                className="uppercase tracking-[0.22em] pb-1 border-b border-warm-white/70 hover:border-warm-white disabled:opacity-70"
+                className="uppercase tracking-[0.22em] pb-1 border-b border-current disabled:opacity-70"
               >
                 {isOpening ? loadingText : (locale === 'pt' ? 'Reservar' : 'Reserve')}
               </button>
