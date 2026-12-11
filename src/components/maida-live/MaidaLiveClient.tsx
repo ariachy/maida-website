@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Music, Calendar, PartyPopper, X, Send, CheckCircle, Loader2 } from 'lucide-react';
 import { Locale } from '@/lib/i18n';
 import { useBooking } from '@/hooks/useBooking';
+import { homeText } from '@/lib/homeContent';
 
 interface MaidaLiveClientProps {
   translations: any;
@@ -28,11 +29,17 @@ export default function MaidaLiveClient({ translations, locale }: MaidaLiveClien
   // purpose: normalizeValue() in lib/i18n collapses any object with a `label` key
   // into a plain string, which is what blanked the first Thursday timeline.
   const order = maidaLive?.runningOrder || {};
+  // The first and last step use the same words as the homepage timeline (owner, 11 Dec
+  // 2026: "Open" and "Closing", not "Dinner" and "Last call"). They come from the same
+  // admin fields (Content → Homepage → Maída Sessions, timeline 1 and 4), so the two
+  // pages cannot say different things.
+  const openLabel = homeText(translations, locale, 'homeSessions', 'label1');
+  const closingLabel = homeText(translations, locale, 'homeSessions', 'label4');
   const stepsUntil = (close: string) => [
-    { time: '18:00', name: order.dinner || 'Dinner' },
+    { time: '18:00', name: openLabel },
     { time: '21:00', name: order.preParty || 'Pre-party with the DJ' },
     { time: '23:00', name: order.partyMode || 'Party mode' },
-    { time: close, name: order.lastCall || 'Last call' },
+    { time: close, name: closingLabel },
   ];
 
   // Thursday (#MeetMeAtMaída) follows the site-wide switch: the card is shown only while
