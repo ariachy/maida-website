@@ -150,7 +150,7 @@ export default function Hero({ translations, locale }: HeroProps) {
             style={{ objectPosition: p.pos, opacity: k === phoneActive ? 1 : 0 }}
           />
         ))}
-        <div className="absolute inset-0" style={{ background: 'rgba(4, 51, 53, 0.45)' }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(62, 28, 16, 0.45)' }} />
 
         <div className="absolute left-8 right-8 top-[144px] font-display">
           <p className="m-0 text-[18px] tracking-[0.28em] uppercase">{t('badge')}</p>
