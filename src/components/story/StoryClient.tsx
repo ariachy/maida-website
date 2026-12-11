@@ -285,7 +285,7 @@ export default function StoryClient({ translations, locale }: StoryClientProps) 
       {/* ============================================
           SAJ - the bread, baked in-house (anchor #saj; the old /maida-saj page redirects here)
           ============================================ */}
-      <section id="saj" className="py-16 md:py-24 px-6 bg-warm-white scroll-mt-24 md:scroll-mt-36">
+      <section id="saj" className="py-16 md:py-24 px-6 bg-warm-white scroll-mt-24 md:scroll-mt-28">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             {/* Image - Left */}

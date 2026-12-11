@@ -296,7 +296,7 @@ export default function JoinUsClient({ locale }: JoinUsClientProps) {
         strategy="afterInteractive"
       />
 
-      <div className="min-h-screen bg-warm-white pt-32 md:pt-44 pb-20">
+      <div className="min-h-screen bg-warm-white pt-32 md:pt-36 pb-20">
         <div className="max-w-3xl mx-auto px-6">
           {/* Header */}
           <motion.div

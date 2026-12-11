@@ -129,7 +129,7 @@ export default function Navbar({ translations, locale }: NavbarProps) {
       >
         {/* Computer: the same bar on every page, at the top and when scrolled */}
         <div
-          className={`hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-x-6 h-[112px] px-6 lg:px-10 xl:px-14 text-[11px] lg:text-[12px] tracking-[0.14em] lg:tracking-[0.22em] uppercase transition-colors duration-500 ${overHero ? 'text-warm-white' : 'text-charcoal'}`}
+          className={`hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-x-6 h-[80px] px-6 lg:px-10 xl:px-14 text-[11px] lg:text-[12px] tracking-[0.14em] lg:tracking-[0.22em] uppercase transition-colors duration-500 ${overHero ? 'text-warm-white' : 'text-charcoal'}`}
           style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}
         >
           <ul className="flex items-center gap-5 lg:gap-7 xl:gap-9">
