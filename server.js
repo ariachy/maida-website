@@ -135,90 +135,6 @@ let isStartingNext = false;
 let nextFailed = false;
 let initPromise = null;
 
-// ---------------------------------------------------------------------------
-// One Next.js per process, and always on the finished build.
-//
-// When a new build is uploaded, a process that started before the upload was
-// complete (or that starts Next.js a second time after .next was swapped) ends
-// up half old, half new: the public pages work, but every admin request that
-// checks the sign-in answers 500 until the app is stopped and started by hand
-// (seen twice on 11 Dec 2026).
-//
-// So this process starts Next.js once and remembers a fingerprint of the build
-// it loaded. When the build on disk is no longer that one, it waits until the
-// new build has stopped changing (same fingerprint for two checks in a row:
-// upload, unzip and rename are finished) and then exits. The host starts a
-// clean process on the next visit, exactly as it does after the site has been
-// quiet for a while.
-//
-// The fingerprint only uses files that Next.js never writes while running
-// (page caches under .next/server/app and .next/cache are not part of it).
-// ---------------------------------------------------------------------------
-const FINGERPRINT_FILES = [
-  'BUILD_ID',
-  'build-manifest.json',
-  'routes-manifest.json',
-  'required-server-files.json',
-  path.join('server', 'app-paths-manifest.json'),
-  path.join('server', 'pages-manifest.json'),
-];
-const processStartedAt = Date.now();
-const MIN_UPTIME_BEFORE_EXIT_MS = 20000; // never exit in a tight loop
-let nextWasStarted = false;      // Next.js has been created in this process (even if it failed)
-let loadedFingerprint = null;    // the build this process loaded
-let loadedDirId = null;          // the .next folder this process loaded (changes when a new folder is renamed in)
-let buildWentAway = false;       // .next disappeared at some point after we loaded it
-let candidateFingerprint = null; // what was on disk at the previous check
-let exiting = false;
-
-function nextDirId() {
-  try {
-    return fs.statSync(nextDir).ino;
-  } catch (err) {
-    return null;
-  }
-}
-
-// Identity of the build on disk: the .next folder itself (a renamed-in folder is a
-// different one) plus size and time of the manifests above. null if there is no build.
-function buildFingerprint() {
-  try {
-    const parts = [String(fs.statSync(nextDir).ino)];
-    for (const file of FINGERPRINT_FILES) {
-      try {
-        const st = fs.statSync(path.join(nextDir, file));
-        parts.push(`${file}:${st.size}:${Math.round(st.mtimeMs)}`);
-      } catch (err) {
-        parts.push(`${file}:missing`);
-      }
-    }
-    try {
-      parts.push(fs.readFileSync(path.join(nextDir, 'BUILD_ID'), 'utf-8').trim());
-    } catch (err) {
-      parts.push('no-build-id');
-    }
-    return parts.join('|');
-  } catch (err) {
-    return null;
-  }
-}
-
-function exitForCleanStart(reason) {
-  if (exiting) return;
-  exiting = true;
-  console.log(`New build on disk (${reason}). Exiting so the host starts a clean process...`);
-  // Visitors in these last moments get the "updating" page, which reloads by itself.
-  nextApp = null;
-  nextHandler = null;
-  try {
-    server.close(() => process.exit(0));
-    if (typeof server.closeIdleConnections === 'function') server.closeIdleConnections();
-  } catch (err) {
-    // fall through to the timer below
-  }
-  setTimeout(() => process.exit(0), 3000).unref();
-}
-
 // How long a request waits for Next.js to finish starting before it gets the
 // maintenance page. The host stops the app when the site is quiet and starts it
 // again on the next visit; without this wait, that visitor (or Googlebot, or a
@@ -230,12 +146,6 @@ const COLD_START_WAIT_MS = 25000;
 function initNext() {
   if (nextHandler) return Promise.resolve();
   if (initPromise) return initPromise;
-  // One Next.js per process (see above): after the first start, a missing handler
-  // means a new build is being put in place; the watcher restarts the process.
-  if (nextWasStarted) return Promise.resolve();
-  nextWasStarted = true;
-  loadedFingerprint = buildFingerprint();
-  loadedDirId = nextDirId();
   isStartingNext = true;
 
   initPromise = (async () => {
@@ -282,16 +192,6 @@ const server = createServer(async (req, res) => {
       return;
     }
 
-    // A new build folder was renamed into place: stop answering with the old version
-    // at once, so it cannot save pages of the old version into the new build's cache.
-    // The watcher restarts the process a few seconds later.
-    if (nextHandler && nextDirId() !== loadedDirId) {
-      console.log('.next folder was replaced, switching to maintenance...');
-      nextApp = null;
-      nextHandler = null;
-      buildWentAway = true;
-    }
-
     // Cold start: wait for Next.js (already starting or not) instead of answering
     // with the maintenance page straight away. Gives up after COLD_START_WAIT_MS.
     if (!nextHandler) {
@@ -320,53 +220,16 @@ const server = createServer(async (req, res) => {
 // Watch for .next directory changes
 function watchNextDir() {
   setInterval(() => {
-    if (exiting) return;
     const ready = isNextReady();
 
-    // Nothing loaded yet in this process: start as soon as a build is there.
-    if (!nextWasStarted) {
-      if (ready && !isStartingNext) {
-        console.log('.next directory detected, initializing...');
-        initNext();
-      }
-      return;
+    if (ready && !nextHandler && !isStartingNext) {
+      console.log('.next directory detected, initializing...');
+      initNext();
+    } else if (!ready && nextHandler) {
+      console.log('.next directory removed, switching to maintenance...');
+      nextApp = null;
+      nextHandler = null;
     }
-
-    // Still starting: leave it alone.
-    if (isStartingNext) return;
-
-    // The build folder is away (being replaced): show the "updating" page.
-    if (!ready) {
-      if (nextHandler) {
-        console.log('.next directory removed, switching to maintenance...');
-        nextApp = null;
-        nextHandler = null;
-      }
-      buildWentAway = true;
-      candidateFingerprint = null;
-      return;
-    }
-
-    // A build is on disk. Is it still exactly the one this process loaded?
-    const onDisk = buildFingerprint();
-    const startFailed = !nextHandler; // first start failed, or the handler was dropped above
-    const changed = buildWentAway || startFailed || onDisk !== loadedFingerprint;
-    if (!changed) {
-      candidateFingerprint = null;
-      return;
-    }
-
-    // Wait until the build has been the same for two checks in a row, and never exit
-    // right after starting (protects against a loop while files are still arriving).
-    if (!onDisk || onDisk !== candidateFingerprint) {
-      candidateFingerprint = onDisk;
-      return;
-    }
-    if (Date.now() - processStartedAt < MIN_UPTIME_BEFORE_EXIT_MS) return;
-
-    exitForCleanStart(
-      buildWentAway ? 'build folder was replaced' : startFailed ? 'previous start failed' : 'build files changed'
-    );
   }, 5000);
 }
 
@@ -390,8 +253,4 @@ process.on('SIGTERM', () => {
   server.close(() => {
     process.exit(0);
   });
-  // server.close() waits for open keep-alive connections, which can keep an old
-  // process alive after a restart. Close idle ones and never wait more than 5 s.
-  if (typeof server.closeIdleConnections === 'function') server.closeIdleConnections();
-  setTimeout(() => process.exit(0), 5000).unref();
 });
